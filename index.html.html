@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html data-page-node-id="67RjKwnHs9N6MhEWfbiabv" data-sp-mode="scroll" lang="zh-CN">
+<head data-page-node-id="LHcsX2oRRbYbTah3Qmj663">
+<script data-page-node-id="RmClOAfq0WdtMj9keeE6Wr" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="He6kN14Gf3wHUndog5PEMF" charset="UTF-8">
+<meta data-page-node-id="uxFEpp6pItMfJsbt9HKB2z" content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
+<meta data-page-node-id="Kwf0h1pbXuTFMkWwsodTB6" content="中国留守儿童数据新闻（2016—2026）：以闯关互动读懂官方数据。902 万（2016 年，民政登记口径）与 4177 万（2020 年，人口普查口径）不在同一条时间线上，不能相减，也不能说成「涨了四倍」。数据全部来自国务院、民政部、国家统计局与联合国儿童基金会驻华办事处等官方公开发布。" name="description">
+<title data-page-node-id="Byzh9SKefFM2Wj8EctiGtY" data-pnid-children="VOXltffBvm7bt95kfcIo0k">等一盏灯｜中国留守儿童十年数据闯关（2016—2026）</title>
+<style data-page-node-id="gr1cFX6BbIDfo16xZ76oL1" data-pnid-children="CmVRlk1TQGKTYqs2SYpaGM">
+:root{
+  --night:#40291f; --night2:#2f1d16; --paper:#fff7ec; --card:#fff;
+  --ink:#2e211a; --ink2:#5c4a3f; --muted:#9a8677; --line:#eadcc8;
+  --amber:#f2a33c; --glow:#ffd27a; --coral:#e8634c; --teal:#4c7565; --blue:#a35a30; --violet:#8a6fbb;
+  /* 暖色谱：六支彩色铅笔画同一片黄昏 */
+  --honey:#df9a34; --clay:#c07240; --brick:#b0503c; --olive:#7c8850; --pine:#3f6a5c; --plum:#8a5062;
+  --t1:#fdf1d8; --t2:#fbe6d1; --t3:#efedd1; --t4:#f8e3d7; --t5:#e5eddc; --t6:#f6e8db;
+  --shadow:0 10px 32px rgba(60,36,26,.09); --shadow2:0 22px 60px rgba(60,36,26,.18);
+  --maxw:1020px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;line-height:1.75;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(111,159,142,.42)}
+a:hover{color:var(--coral);border-color:var(--coral)}
+button{font-family:inherit;cursor:pointer;border:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(16px,4vw,36px)}
+.serif{font-family:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif}
+
+/* ---------- HUD 游戏条 ---------- */
+#hud{position:sticky;top:0;z-index:70;background:rgba(64,41,31,.94);backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid rgba(255,255,255,.09)}
+#hud .bar{height:56px;max-width:var(--maxw);margin:0 auto;padding:0 clamp(14px,4vw,36px);display:flex;align-items:center;gap:14px}
+#hud .brand{font-size:13.5px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+#hud .brand i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--glow);box-shadow:0 0 12px var(--glow);margin-right:8px}
+#hud .xpbox{flex:1;min-width:80px;max-width:260px}
+#hud .xpline{display:flex;justify-content:space-between;font-size:10.5px;color:#c9b6a7;letter-spacing:.06em;margin-bottom:4px}
+#hud .xptrack{height:6px;border-radius:6px;background:rgba(255,255,255,.13);overflow:hidden}
+#hud .xpfill{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--amber),var(--glow));transition:width .6s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px rgba(255,210,122,.6)}
+#hud .lvl{font-size:11px;color:var(--glow);font-weight:700;white-space:nowrap}
+#hud .bcount{font-size:11.5px;color:#dfd0c0;white-space:nowrap}
+#hud .bcount b{color:var(--glow);font-size:15px}
+#menu-btn{background:rgba(255,255,255,.1);color:#fff;border-radius:12px;width:38px;height:38px;font-size:17px;flex:none}
+#dots{display:none;gap:7px;padding:0 clamp(14px,4vw,36px) 10px;overflow-x:auto;scrollbar-width:none;max-width:var(--maxw);margin:0 auto}
+#dots::-webkit-scrollbar{display:none}
+#dots.on{display:flex}
+#dots button{width:30px;height:30px;flex:none;border-radius:50%;background:rgba(255,255,255,.12);color:#dfd0c0;font-size:11.5px;font-weight:700}
+#dots button.on{background:var(--glow);color:#3a2a10;box-shadow:0 0 12px rgba(255,210,122,.5)}
+#dots button.done{background:var(--teal);color:#fff}
+#scrollbar{height:3px;background:linear-gradient(90deg,var(--amber),var(--glow));width:0;transition:width .12s linear}
+
+/* ---------- 通用 ---------- */
+.stage{padding:clamp(60px,9vw,104px) 0;position:relative}
+.stage.dark{background:linear-gradient(175deg,var(--night) 0%,var(--night2) 100%);color:#f2f5f8}
+/* 每一章自己的纸色与主色 */
+#s1{background:var(--t1);--accent:var(--honey)}
+#s2{background:var(--t2);--accent:var(--clay)}
+#s3{background:var(--t3);--accent:var(--olive)}
+#s4{background:var(--t4);--accent:var(--brick)}
+#s5{background:var(--t5);--accent:var(--pine)}
+#s7{background:var(--t6);--accent:var(--plum)}
+#s8{background:var(--t2);--accent:var(--clay)}
+/* 章节顶端的一束暖光 + 底部的沉色，避免整片平涂 */
+.stage::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(72% 46% at 90% -8%,rgba(223,154,52,.13),transparent 62%),
+             radial-gradient(64% 42% at 2% 106%,rgba(192,114,64,.11),transparent 64%)}
+#s3::before{background:radial-gradient(72% 46% at 90% -8%,rgba(124,136,80,.14),transparent 62%),radial-gradient(64% 42% at 2% 106%,rgba(223,154,52,.10),transparent 64%)}
+#s5::before{background:radial-gradient(72% 46% at 90% -8%,rgba(63,106,92,.13),transparent 62%),radial-gradient(64% 42% at 2% 106%,rgba(192,114,64,.09),transparent 64%)}
+#s7::before{background:radial-gradient(72% 46% at 90% -8%,rgba(138,80,98,.13),transparent 62%),radial-gradient(64% 42% at 2% 106%,rgba(223,154,52,.10),transparent 64%)}
+.stage.dark::before{background:radial-gradient(120% 66% at 80% -12%,rgba(255,210,122,.16),transparent 62%),radial-gradient(96% 60% at 0% 112%,rgba(176,80,60,.18),transparent 64%)}
+#start::before,#breath::before{display:none}
+.stage.dark h2,.stage.dark h3{color:#fff}
+.stage.dark .lead{color:#d3c2b2}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.14em;font-weight:800;color:var(--accent,var(--coral));background:#fffaf0;box-shadow:inset 0 0 0 1px rgba(120,80,50,.08);border-radius:30px;padding:5px 13px;margin:0 0 14px}
+.stage.dark .chip{color:var(--glow);background:rgba(255,210,122,.12)}
+.chip em{font-style:normal;background:var(--accent,var(--coral));color:#fff;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;letter-spacing:0}
+.stage.dark .chip em{background:var(--glow);color:#3a2a10}
+h2{font-size:clamp(25px,4.6vw,44px);line-height:1.3;margin:0 0 14px;letter-spacing:-.01em}
+#s1 .serif{color:#3b2a17} #s2 .serif{color:#3c271c} #s3 .serif{color:#333a21}
+#s4 .serif{color:#3d231d} #s5 .serif{color:#25382f} #s7 .serif{color:#38242b} #s8 .serif{color:#3c271c}
+/* 章节接缝：一条被晒暖的细光 */
+.stage+.stage::after,.stage+.breath::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(160,110,60,.28) 18%,rgba(255,210,122,.55) 50%,rgba(160,110,60,.28) 82%,transparent)}
+h3{font-size:clamp(17px,2.3vw,22px);margin:0 0 10px}
+.lead{font-size:clamp(14.5px,1.9vw,17.5px);color:var(--ink2);max-width:740px;margin:0 0 26px}
+.note{font-size:12px;color:var(--muted);line-height:1.8;margin-top:14px}
+.stage.dark .note{color:#b9a394}
+.src{display:inline-block;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 9px;margin:6px 6px 0 0;background:#fff}
+.stage.dark .src{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#c9b6a7}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--night);color:#fff;border-radius:14px;padding:13px 24px;font-size:14px;font-weight:700;min-height:48px;transition:.2s;box-shadow:0 6px 18px rgba(64,41,31,.18)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(64,41,31,.25)}
+.btn.warm{background:linear-gradient(135deg,var(--amber),var(--coral));box-shadow:0 8px 24px rgba(232,99,76,.3)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink2);box-shadow:none}
+.btn:disabled{opacity:.42;cursor:default;transform:none;box-shadow:none}
+.pill{font-size:11px;font-weight:700;color:#fff;background:var(--teal);border-radius:20px;padding:3px 10px;display:inline-block}
+
+/* ---------- 弹窗提示 ---------- */
+#toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-18px);z-index:120;background:var(--night);color:#fff;border:1px solid rgba(255,210,122,.4);border-radius:16px;padding:12px 20px;font-size:13.5px;box-shadow:var(--shadow2);opacity:0;pointer-events:none;transition:.35s;text-align:center;max-width:88vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast b{color:var(--glow)}
+
+/* ---------- 开场 ---------- */
+#start{min-height:100svh;padding:0;display:flex;flex-direction:column;justify-content:center;background:var(--night2);overflow:hidden}
+#start .bg{position:absolute;inset:0;background:url("https://workbuddy-space-static.codebuddy.work/image/Q5cDBoRiZVCYIgfzYa2VeV.jpg") center 32%/cover no-repeat;opacity:.46;filter:grayscale(.06) sepia(.22) saturate(1.06) brightness(1.02) contrast(1.02)}
+#start .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(64,41,31,.5) 0%,rgba(74,44,26,.52) 34%,rgba(58,32,22,.86) 74%,rgba(47,29,22,.96) 100%)}
+#start .inner{position:relative;z-index:2;width:100%;max-width:var(--maxw);margin:0 auto;padding:clamp(48px,8vw,90px) clamp(16px,4vw,36px)}
+#start .kicker{font-size:11.5px;letter-spacing:.3em;color:var(--glow);margin-bottom:22px;font-weight:700}
+#start h1{font-size:clamp(36px,8vw,76px);line-height:1.14;margin:0 0 20px;color:#fff;letter-spacing:-.02em}
+#start h1 em{font-style:normal;color:var(--glow)}
+#start .sub{font-size:clamp(14px,2vw,18px);color:#dccdbd;max-width:660px;margin:0 0 30px}
+.guess{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);border-radius:22px;padding:clamp(20px,3vw,30px);max-width:700px;backdrop-filter:blur(6px)}
+.guess .q{font-size:clamp(15px,2.1vw,19px);font-weight:700;color:#fff;margin-bottom:6px}
+.guess .tip{font-size:12px;color:#bfae9e;margin-bottom:18px}
+.gopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:10px}
+.gopts button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#eaf1f7;border-radius:14px;padding:14px 10px;font-size:15px;font-weight:700;min-height:56px;transition:.2s}
+.gopts button:hover{background:rgba(255,210,122,.18);border-color:var(--glow);transform:translateY(-2px)}
+.gopts button.right{background:linear-gradient(135deg,#6f9f8e,#3fbf9f);border-color:#5fd6b6;color:#fff}
+.gopts button.wrong{background:rgba(232,99,76,.25);border-color:var(--coral);color:#ffd9d2}
+.gresult{display:none;margin-top:18px;background:rgba(255,210,122,.1);border-left:3px solid var(--glow);border-radius:0 12px 12px 0;padding:16px 18px;font-size:13.5px;color:#f2e9dc;animation:fade .5s ease}
+.gresult.on{display:block}
+.gresult b{color:var(--glow);font-size:17px}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#start .credit{position:absolute;bottom:12px;right:clamp(16px,4vw,36px);font-size:10.5px;color:#a08b7c;z-index:2}
+
+/* ---------- 小人点阵 ---------- */
+.classroom{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:18px}
+.people-card{padding:clamp(20px,3vw,30px)}
+.people{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(5px,1.2vw,9px);margin:22px 0 16px}
+.person{position:relative;aspect-ratio:1/1.35;background:#e9e5dd;border-radius:40% 40% 22% 22%;transition:.45s cubic-bezier(.2,.8,.2,1);transform:scale(.9);opacity:.75}
+.person::before{content:"";position:absolute;left:50%;top:-42%;transform:translateX(-50%);width:52%;aspect-ratio:1;border-radius:50%;background:inherit}
+.person.lit{background:linear-gradient(160deg,var(--glow),var(--amber));opacity:1;transform:scale(1);box-shadow:0 0 14px rgba(242,163,60,.5)}
+.people-num{font-size:clamp(34px,6vw,56px);font-family:Georgia,serif;line-height:1;color:var(--coral);font-weight:700}
+.people-num small{font-size:16px;font-family:inherit;color:var(--ink2);margin-left:6px}
+.bigfact{font-size:14px;color:var(--ink2);margin:10px 0 0}
+.seg{display:inline-flex;background:#f1ece2;border-radius:14px;padding:4px;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.seg button{background:transparent;color:var(--ink2);border-radius:11px;padding:9px 16px;font-size:13px;min-height:42px;font-weight:600}
+.seg button.on{background:var(--night);color:#fff;box-shadow:0 4px 12px rgba(64,41,31,.2)}
+.story{padding:clamp(20px,3vw,30px);background:linear-gradient(160deg,#fff6e8,#fffdf8);border:1px solid #f3e2c8}
+.story .quote{font-size:clamp(16px,2.3vw,21px);line-height:1.8;color:#6a4a25;font-weight:600;margin:0 0 14px}
+.story p{font-size:13.5px;color:var(--ink2);margin:0 0 10px}
+
+/* ---------- 两副眼镜 ---------- */
+.lens-switch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px;margin-bottom:22px}
+.lens-btn{text-align:left;padding:20px;border-radius:20px;border:2px solid var(--line);background:var(--card);transition:.25s;min-height:110px}
+.lens-btn:hover{transform:translateY(-3px);box-shadow:var(--shadow2)}
+.lens-btn.on{border-color:var(--amber);background:linear-gradient(150deg,#fff6e6,#fffdf8);box-shadow:0 10px 30px rgba(242,163,60,.22)}
+.lens-btn .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;font-weight:800;color:#fff;margin-bottom:10px}
+.lens-btn.a .ic{background:var(--blue)}.lens-btn.b .ic{background:var(--coral)}
+.lens-btn strong{display:block;font-size:15.5px;margin-bottom:4px}
+.lens-btn span{font-size:12px;color:var(--muted)}
+.lens-stage{border-radius:24px;padding:clamp(22px,3.5vw,36px);background:var(--night);color:#fff;position:relative;overflow:hidden}
+.lens-stage::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 0%,rgba(242,163,60,.18),transparent 55%);pointer-events:none}
+.lens-stage .head{font-size:12px;letter-spacing:.16em;color:var(--glow);font-weight:700;margin-bottom:6px;position:relative}
+.lens-stage .lnum{font-size:clamp(52px,11vw,104px);font-family:Georgia,serif;line-height:1;color:var(--glow);font-weight:700;position:relative}
+.lens-stage .lnum small{font-size:clamp(16px,2.4vw,24px);font-family:inherit;color:#e2d3c3;margin-left:8px}
+.lens-stage .ldesc{font-size:14px;color:#dccdbd;max-width:620px;margin:14px 0 0;position:relative}
+.lens-stage .lbar{height:12px;border-radius:8px;background:rgba(255,255,255,.1);margin-top:22px;overflow:hidden;position:relative}
+.lens-stage .lbar i{display:block;height:100%;width:15%;border-radius:8px;background:linear-gradient(90deg,var(--amber),var(--glow));transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.lens-stage .lscale{display:flex;justify-content:space-between;font-size:11px;color:#b9a394;margin-top:8px;position:relative}
+.dimgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin-top:20px}
+.dim{padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.dim .t{font-size:11.5px;color:var(--muted);letter-spacing:.08em;font-weight:700;margin-bottom:8px}
+.dim .r{display:flex;gap:8px;font-size:13px;color:var(--ink2);line-height:1.6}
+.dim .r i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:8px}
+.callout{background:#fff3e4;border-left:4px solid var(--amber);padding:18px 22px;margin-top:22px;font-size:14px;color:#6a4a25;border-radius:0 16px 16px 0}
+.callout b{color:#a4591c}
+
+/* ---------- 时间拨盘 ---------- */
+.dialbox{padding:clamp(20px,3vw,32px)}
+.dial-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.dial-year{font-size:clamp(38px,7vw,66px);font-family:Georgia,serif;font-weight:700;color:var(--night);line-height:1}
+.dial-year small{font-size:15px;font-family:inherit;color:var(--muted);margin-left:8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:10px;background:linear-gradient(90deg,var(--amber),var(--glow));outline:none;margin:26px 0 10px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:var(--night);border:4px solid var(--glow);box-shadow:0 4px 14px rgba(64,41,31,.3);cursor:grab}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--night);border:4px solid var(--glow);cursor:grab}
+.ticks{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:24px}
+.ticks span{flex:1;text-align:center}
+.ticks span:first-child{text-align:left}.ticks span:last-child{text-align:right}
+.dbars{display:flex;align-items:flex-end;gap:clamp(10px,3vw,22px);height:clamp(180px,28vw,260px);border-bottom:1px solid var(--line);padding-top:24px}
+.dbar{flex:1;max-width:92px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.dbar .col{width:100%;flex:none;border-radius:10px 10px 0 0;transition:height .8s cubic-bezier(.2,.8,.2,1);position:relative;cursor:pointer;min-height:3px}
+.dbar .col:hover{filter:brightness(1.1)}
+.dbar .v{position:absolute;top:-25px;left:50%;transform:translateX(-50%);font-size:12.5px;font-weight:800;white-space:nowrap;color:var(--ink)}
+.dbar .lb{font-size:11.5px;color:var(--ink2);margin-top:10px;text-align:center;line-height:1.4}
+.dinfo{margin-top:20px;background:#f6f3ec;border-radius:14px;padding:16px 20px;font-size:13.5px;color:var(--ink2);min-height:82px}
+.dinfo b{color:var(--ink)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0 0;font-size:12px;color:var(--ink2)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* ---------- 翻牌档案 ---------- */
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin-top:26px}
+.flip{perspective:1000px;height:210px;cursor:pointer}
+.flip .inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid var(--line)}
+.flip .f{background:linear-gradient(150deg,#fff,#fff4e4);box-shadow:var(--shadow)}
+.flip .f .n{width:44px;height:44px;border-radius:14px;background:var(--night);color:var(--glow);display:grid;place-items:center;font-size:18px;font-weight:800;margin-bottom:12px}
+.flip .f strong{font-size:16px}
+.flip .f small{font-size:11.5px;color:var(--muted);margin-top:8px}
+.flip .b{transform:rotateY(180deg);background:var(--night);color:#fff;border-color:var(--night)}
+.flip .b .big{font-size:clamp(30px,5vw,44px);font-family:Georgia,serif;color:var(--glow);line-height:1.1;font-weight:700}
+.flip .b p{font-size:12.5px;color:#dccdbd;margin:10px 0 0;line-height:1.65}
+
+.eyeline{display:flex;gap:11px;align-items:flex-start;margin:16px 0 0;font-size:clamp(15px,3.2vw,18.5px);font-weight:800;line-height:1.62;color:var(--ink)}
+.eyeline::before{content:"";flex:none;width:15px;height:3px;border-radius:2px;background:var(--accent,var(--amber));margin-top:.72em}
+.eyeline+.lead{margin-top:10px}
+.stage.dark .eyeline{color:#f3e6d6}
+/* ---------- 过渡屏：整幅照片 ---------- */
+.breath{position:relative;min-height:clamp(380px,76vh,640px);display:flex;align-items:flex-end;overflow:hidden;background:#2f1d16;isolation:isolate}
+.breath img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 34%;z-index:0}
+.breath::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(47,29,22,.55) 0%,rgba(47,29,22,.05) 24%,rgba(47,29,22,.24) 48%,rgba(47,29,22,.8) 74%,rgba(47,29,22,.95) 90%,rgba(47,29,22,1) 100%)}
+.btxt{position:relative;z-index:2;padding:0 clamp(22px,6vw,72px) clamp(30px,6vw,58px);max-width:760px}
+.bl{font-family:"Noto Serif SC",Georgia,serif;font-size:clamp(23px,4.6vw,36px);line-height:1.45;font-weight:700;color:#fff;margin:0 0 12px;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.bs{font-size:clamp(12px,2.5vw,14.5px);line-height:1.8;color:#e6d6c6;margin:0}
+.bs b{color:var(--glow)}
+.bsrc{display:block;margin-top:11px;font-size:10px;color:rgba(255,255,255,.8);letter-spacing:.02em;text-shadow:0 1px 5px rgba(47,29,22,.75)}
+/* ---------- 政策关卡地图 ---------- */
+.map{position:relative;margin-top:28px;padding-left:34px}
+.map::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--amber),var(--teal),var(--blue))}
+.node{position:relative;margin-bottom:9px}
+.node::before{content:"";position:absolute;left:-29px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--amber);transition:.3s}
+.node.open::before{background:var(--teal);border-color:var(--teal);box-shadow:0 0 0 5px rgba(111,159,142,.16)}
+.nbtn{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 16px;display:flex;gap:12px;align-items:center;min-height:54px;transition:.2s}
+.nbtn:hover{border-color:var(--amber);transform:translateX(3px)}
+.node.open .nbtn{border-color:var(--teal);background:#fbf6ea}
+.ndate{font-family:Georgia,serif;font-size:15.5px;color:var(--accent,var(--coral));font-weight:700;min-width:88px;letter-spacing:-.01em}
+.ntt{flex:1;font-size:13.5px;font-weight:700;line-height:1.5}
+.phase{position:relative;margin:20px 0 10px;display:flex;align-items:center;gap:9px;font-size:11.5px;font-weight:800;letter-spacing:.05em;color:#8d6a3f}
+.phase:first-child{margin-top:2px}
+.phase em{flex:none;width:9px;height:9px;background:var(--accent,var(--amber));transform:rotate(45deg);border-radius:1px}
+.phase i{flex:1;height:1px;background:linear-gradient(90deg,rgba(196,150,90,.45),rgba(196,150,90,0))}
+.nplus{width:26px;height:26px;flex:none;border-radius:50%;background:#f1ece2;color:var(--ink2);display:grid;place-items:center;font-size:16px}
+.node.open .nplus{background:var(--teal);color:#fff}
+.nbody{display:none;padding:16px 20px 20px;font-size:13px;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;margin-top:-14px;padding-top:28px}
+.node.open .nbody{display:block;animation:fade .35s ease}
+
+/* ---------- 特别篇：365 天通话 ---------- */
+#snd{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);color:#dfd0c0;border-radius:12px;padding:0 10px;height:34px;font-size:11px;white-space:nowrap;transition:.25s}
+#snd.on{background:rgba(255,210,122,.2);color:var(--glow)}
+#bgmSwap{background:rgba(255,255,255,.1);color:#dfd0c0;border-radius:12px;width:30px;height:34px;font-size:13px;flex:none;transition:.25s}
+#bgmSwap:hover{background:rgba(255,210,122,.18);color:var(--glow)}
+#snd .eq{display:inline-flex;align-items:flex-end;gap:2px;height:11px}
+#snd .eq i{width:2px;background:currentColor;border-radius:2px;height:4px}
+#snd.on .eq i{animation:eq .8s ease-in-out infinite alternate}
+#snd.on .eq i:nth-child(2){animation-delay:.2s}#snd.on .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{to{height:11px}}
+#calls{background:var(--night2);overflow:hidden}
+#calls .wrap{position:relative;z-index:2}
+.cl-kick{font-size:11.5px;letter-spacing:.2em;color:var(--glow);font-weight:800;margin-bottom:12px}
+.cl-title{font-size:clamp(24px,4.6vw,42px);line-height:1.3;margin:0 0 12px;color:#fff;font-weight:700}
+.cl-sub{font-size:14px;color:#d3c2b2;max-width:720px;margin:0 0 22px;line-height:1.8}
+.year{display:grid;grid-template-columns:repeat(26,1fr);gap:clamp(2px,.55vw,5px);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:clamp(10px,2vw,18px);cursor:pointer}
+.day{aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,.07);transition:.25s}
+.day.hit{background:linear-gradient(150deg,var(--glow),var(--amber));box-shadow:0 0 8px rgba(255,210,122,.55)}
+.day.tapped{transform:scale(1.55);box-shadow:0 0 16px var(--glow);z-index:2}
+.months{display:flex;justify-content:space-between;font-size:11px;color:#a08b7c;margin-top:9px}
+.rec{margin-top:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:clamp(18px,3vw,26px)}
+.rh{display:block;font-size:13px;font-weight:700;color:var(--glow);margin-bottom:14px}
+.voice{display:none;align-items:center;gap:14px}
+.voice.on{display:flex}
+.vbtn{width:46px;height:46px;flex:none;border-radius:50%;background:var(--glow);color:#3a2a10;display:grid;place-items:center}
+.vbtn svg{width:20px;height:20px;fill:currentColor}
+.vbtn .pico2{display:none}
+.voice.playing .vbtn .pico1{display:none}
+.voice.playing .vbtn .pico2{display:block}
+.wave{flex:1;display:flex;align-items:center;gap:3px;height:34px;min-width:60px}
+.wave i{flex:1;max-width:5px;background:rgba(255,210,122,.45);border-radius:3px;height:5px}
+.wave.play i{background:var(--glow);animation:wv .65s ease-in-out infinite alternate}
+@keyframes wv{to{height:30px}}
+.vtime{font-size:12px;color:#c9b6a7;font-family:Georgia,serif;min-width:44px;text-align:right}
+.vsub{margin-top:14px;display:flex;flex-direction:column;gap:8px;min-height:30px}
+.vsub span{display:block;font-size:13.5px;color:#f2e9dc;opacity:0;transform:translateY(6px);transition:.45s}
+.vsub span.in{opacity:1;transform:none}
+.vsub em{font-style:normal;display:inline-block;font-size:11px;font-weight:700;color:var(--glow);background:rgba(255,210,122,.14);border-radius:6px;padding:2px 8px;margin-right:9px}
+.vsub span.silent{color:#b9a394;font-style:italic}
+.vsub span.silent em{background:rgba(255,255,255,.08);color:#c9b6a7}
+.rec .empty{font-size:13px;color:#b9a394;margin:12px 0 0;line-height:1.8}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.tally>div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px 12px;text-align:center}
+.tally span{display:block;font-size:11.5px;color:#c9b6a7}
+.tally b{display:block;font-size:clamp(24px,4.4vw,38px);font-family:Georgia,serif;color:var(--glow);line-height:1.2;margin-top:6px}
+.tally b small{font-size:12px;font-family:inherit;color:#c9b6a7;margin-left:3px}
+.disclaim{margin-top:20px;background:rgba(232,99,76,.1);border:1px solid rgba(232,99,76,.32);border-left:4px solid var(--coral);border-radius:0 16px 16px 0;padding:16px 20px;font-size:12.5px;color:#e4cfc9;line-height:1.85}
+.disclaim b{color:#ffb9a8}
+.cl-next{margin-top:22px}
+
+/* ---------- 万家灯火 ---------- */
+#s6{background:var(--night2);overflow:hidden}
+#s6 .bg{position:absolute;inset:0;background:url("https://workbuddy-space-static.codebuddy.work/image/Nze5Nwpd7yTvbpH7HCD0lj.jpg") center/cover no-repeat;opacity:.26;filter:sepia(.15)}
+#s6 .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(47,29,22,.62),rgba(47,29,22,.92))}
+#s6 .wrap{position:relative;z-index:2}
+.houses{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:clamp(10px,2vw,18px);margin:26px 0 20px;max-width:760px}
+.house{cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+.house .roof{width:0;height:0;border-left:26px solid transparent;border-right:26px solid transparent;border-bottom:22px solid #4a3a30;transition:.5s}
+.house .body{width:52px;height:44px;border-radius:5px;background:#41312a;transition:.5s;position:relative}
+.house .body::after{content:"";position:absolute;left:50%;top:12px;transform:translateX(-50%);width:17px;height:20px;border-radius:3px 3px 0 0;background:#33241d;transition:.5s}
+.house.lit .roof{border-bottom-color:var(--coral)}
+.house.lit .body{background:#ffd27a;box-shadow:0 0 26px rgba(255,210,122,.65)}
+.house.lit .body::after{background:#fff6d8;box-shadow:0 0 14px rgba(255,255,255,.8)}
+.house .lab{font-size:10.5px;color:#a08b7c;text-align:center;line-height:1.4}
+.house.lit .lab{color:var(--glow)}
+.lampbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px}
+.lampbar .track{flex:1;min-width:150px;height:9px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.lampbar .track i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--coral),var(--glow));transition:width .5s}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px;margin-top:26px}
+.stat{padding:20px;text-align:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11);border-radius:18px}
+.stat .n{font-size:clamp(27px,4.4vw,40px);font-family:Georgia,serif;color:var(--glow);line-height:1.1;font-weight:700}
+.stat .n small{font-size:14px;font-family:inherit}
+.stat .t{font-size:12.5px;color:#ece0d3;margin-top:8px}
+.stat .s{font-size:10.5px;color:#b9a394;margin-top:5px}
+
+/* ---------- 胶片相册 ---------- */
+.film{display:flex;gap:12px;overflow-x:auto;padding:8px 2px 18px;margin-top:18px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.film button{flex:none;width:clamp(170px,42vw,260px);scroll-snap-align:start;padding:0;background:none;border-radius:16px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.15)}
+.film img{width:100%;height:clamp(130px,28vw,185px);object-fit:cover;transition:transform .5s}
+.film button:hover img{transform:scale(1.06)}
+.film button::after{content:"点击看故事";position:absolute;bottom:0;left:0;right:0;font-size:11px;color:#fff;background:linear-gradient(0deg,rgba(47,29,22,.9),transparent);padding:16px 8px 8px;text-align:center}
+#lightbox{position:fixed;inset:0;background:rgba(47,29,22,.95);z-index:130;display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+#lightbox.on{display:flex}
+#lightbox img{max-width:min(1000px,94vw);max-height:72vh;object-fit:contain;border-radius:10px}
+#lightbox p{color:#ece0d3;font-size:13px;max-width:720px;text-align:center;margin:16px 0 0;line-height:1.7}
+#lightbox .close{position:absolute;top:16px;right:18px;background:rgba(255,255,255,.1);border:1px solid #a08b7c;color:#fff;border-radius:50%;width:44px;height:44px;font-size:22px}
+
+/* ---------- 真假判官 ---------- */
+.judge{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px;margin-top:26px}
+.jcard{padding:20px;border-radius:20px;transition:.3s}
+.jcard .say{font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:14px;line-height:1.6}
+.jbtns{display:flex;gap:10px}
+.jbtns button{flex:1;border:1px solid var(--line);background:#f6f3ec;border-radius:12px;padding:10px;font-size:13px;font-weight:700;min-height:44px;color:var(--ink2);transition:.2s}
+.jbtns button:hover{border-color:var(--amber)}
+.jbtns button.pick{background:var(--night);color:#fff;border-color:var(--night)}
+.jans{display:none;margin-top:14px;padding:14px 16px;border-radius:12px;font-size:12.8px;line-height:1.7;color:var(--ink2);background:#fbf6ea;border-left:3px solid var(--teal)}
+.jcard.done .jans{display:block;animation:fade .35s ease}
+.jcard.done{border-color:#bfe6df}
+.jans b{color:#46705f}
+
+/* ---------- 终极闯关 ---------- */
+.boss{padding:clamp(22px,3.5vw,36px);border-radius:24px;background:linear-gradient(155deg,#fff,#fff5e8);border:2px solid #f3dfc0}
+.boss-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.06em}
+.combo{color:var(--coral)}
+.boss .qq{font-size:clamp(16px,2.3vw,21px);font-weight:800;margin:18px 0 16px;line-height:1.6}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 18px;font-size:14px;color:var(--ink2);min-height:50px;transition:.2s}
+.opts button:hover{border-color:var(--blue);transform:translateX(3px)}
+.opts button.right{background:#e6f7f2;border-color:var(--teal);color:#46705f;font-weight:700}
+.opts button.wrong{background:#fdeee9;border-color:var(--coral);color:#a33825}
+.fb{margin-top:14px;font-size:13px;min-height:42px;color:var(--ink2)}
+.boss .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.result{display:none;text-align:center;padding:20px 10px}
+.result.on{display:block;animation:fade .5s ease}
+.result .grade{font-size:clamp(64px,13vw,110px);font-family:Georgia,serif;font-weight:700;color:var(--amber);line-height:1;text-shadow:0 8px 30px rgba(242,163,60,.35)}
+.result h3{margin:10px 0 6px}
+.result p{font-size:13.5px;color:var(--ink2);margin:0 0 18px}
+
+/* ---------- 结算 / 徽章墙 / 来源 ---------- */
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:24px}
+.bg-item{text-align:center;padding:18px 10px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:.4s}
+.bg-item .disc{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:21px;font-weight:800;background:rgba(255,255,255,.09);color:#8d7768;border:2px dashed rgba(255,255,255,.2);transition:.5s}
+.bg-item.got .disc{background:linear-gradient(145deg,#ffe6ae,var(--ba,var(--amber)));color:#4a2f10;border:2px solid rgba(255,255,255,.62);box-shadow:0 0 24px rgba(255,210,122,.42);transform:rotate(-8deg)}
+.bg-item[data-b="curious"]{--ba:var(--honey)} .bg-item[data-b="light"]{--ba:#e8b93f}
+.bg-item[data-b="empathy"]{--ba:var(--brick)} .bg-item[data-b="lens"]{--ba:var(--pine)}
+.bg-item[data-b="archive"]{--ba:var(--clay)} .bg-item[data-b="time"]{--ba:var(--olive)}
+.bg-item[data-b="reader"]{--ba:#c98a4b} .bg-item[data-b="listener"]{--ba:var(--plum)}
+.bg-item .bt{font-size:12.5px;font-weight:700;color:#b9a394}
+.bg-item.got .bt{color:#fff}
+.bg-item .bd{font-size:10.5px;color:#8d7768;margin-top:4px;line-height:1.5}
+.final-line{text-align:center;margin-top:30px;font-size:clamp(16px,2.4vw,22px);color:var(--glow);font-weight:600;line-height:1.8}
+.src-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:10px;margin-top:24px}
+.src-item{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;font-size:12.8px}
+.src-item .n{font-family:Georgia,serif;color:var(--glow);margin-right:8px;font-weight:700}
+.src-item a{color:#f0cd93;border-color:rgba(240,205,147,.35)}
+.src-item .d{display:block;color:#b9a394;font-size:11px;margin-top:5px}
+.fine{font-size:11.8px;color:#b9a394;line-height:1.9;margin-top:26px;border-top:1px solid rgba(255,255,255,.12);padding-top:20px}
+.fine b{color:#ece0d3}
+footer{background:#08121f;color:#8d7768;font-size:11px;text-align:center;padding:20px}
+
+@media (max-width:640px){
+  .classroom,.lens-switch,.dimgrid,.judge,.flips,.src-list,.gopts,.opts{grid-template-columns:1fr}
+  .badges{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+  .stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  #hud .brand{font-size:12px}
+  #hud .bcount{display:none}
+  .ndate{min-width:70px;font-size:12.5px}
+  .ntt{font-size:13px}
+  .dbar .v{font-size:10.5px}
+  .flip{height:190px}
+  .house .roof{border-left-width:20px;border-right-width:20px;border-bottom-width:17px}
+  .house .body{width:40px;height:36px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- v1.1 新增：口径并列、结构变化、数据速览、行动出口 ---------- */
+.dualnum{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;max-width:720px;margin:0 0 24px}
+.dualnum .cell{flex:1;min-width:188px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:14px 16px}
+.dualnum .cell b{display:block;font-size:clamp(24px,4.2vw,34px);font-family:Georgia,serif;color:var(--glow);line-height:1.1}
+.dualnum .cell span{display:block;font-size:11.5px;color:#c9b6a7;line-height:1.6;margin-top:6px}
+.dualnum .ne{flex:0 0 auto;display:flex;align-items:center;justify-content:center;min-width:52px;font-size:22px;color:#a08b7c;font-weight:300}
+.pivot{margin-top:24px;padding:clamp(20px,3vw,30px);border-radius:22px;background:var(--night);color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow2)}
+.pivot::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 88% 0%,rgba(242,163,60,.2),transparent 58%);pointer-events:none}
+.pivot>*{position:relative}
+.pivot h3{color:#fff;font-size:clamp(16px,2.2vw,20px);margin-bottom:10px}
+.pivot p{font-size:13.2px;color:#d3c2b2;line-height:1.9;margin:0 0 10px}
+.pivot p b{color:var(--glow)}
+.pivot .bars{display:grid;gap:12px;margin:18px 0 14px}
+.pivot .brow .top{display:flex;justify-content:space-between;font-size:12px;color:#e2d3c3;margin-bottom:6px;gap:10px}
+.pivot .brow .top b{font-family:Georgia,serif;font-size:15px;color:var(--glow)}
+.pivot .brow.b .top b{color:#a9c6b8}
+.pivot .brow .tr{height:13px;border-radius:8px;background:rgba(255,255,255,.09);overflow:hidden}
+.pivot .brow .tr i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--amber),var(--glow))}
+.pivot .brow.b .tr i{background:linear-gradient(90deg,#3f6a5c,#9dc0ae)}
+.dtable{margin-top:22px;border:1px solid rgba(255,255,255,.12);border-radius:16px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dtable table{width:100%;min-width:620px;border-collapse:collapse;font-size:12.5px}
+.dtable th,.dtable td{padding:11px 13px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top;line-height:1.6}
+.dtable th{background:rgba(255,255,255,.06);color:#e2d3c3;font-size:11.5px;font-weight:700;white-space:nowrap}
+.dtable td{color:#ece0d3}
+.dtable td b{display:block;color:var(--glow);font-family:Georgia,serif;font-size:14.5px;line-height:1.3}
+.dtable td small{color:#b9a394;font-size:11px}
+.dtable tr:last-child td{border-bottom:0}
+/* 一把尺子：统一刻度的数字尺 */
+.yard{margin:20px 0 4px}
+.ygrp{display:flex;align-items:center;gap:9px;margin:20px 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:#c9b6a7}
+.ygrp:first-child{margin-top:2px}
+.ygrp i{flex:0 0 22px;height:1px;background:linear-gradient(90deg,rgba(242,163,60,.85),rgba(242,163,60,0))}
+.yrow{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:baseline;padding:4px 0}
+.yl{font-size:12.5px;color:#e2d3c3;line-height:1.5}
+.yv{font-family:Georgia,serif;font-size:15px;color:var(--glow);white-space:nowrap}
+.yt{grid-column:1/-1;height:8px;margin-top:6px;border-radius:5px;background:rgba(255,255,255,.07);overflow:hidden}
+.yt i{display:block;height:100%;min-width:3px;border-radius:5px;background:linear-gradient(90deg,#a9622a,#f7bd63)}
+.yrow.b .yt i{background:linear-gradient(90deg,#3f6a5c,#9dc0ae)}
+.yrow.b .yv{color:#a9c6b8}
+.yrow.t .yt i{background:linear-gradient(90deg,#6f7a44,#cbd39b)}
+.yrow.t .yv{color:#dfe4c2}
+.yrow.m .yt i{background:linear-gradient(90deg,#8e3a2c,#dc8164)}
+.yrow.m .yv{color:#e0b48c}
+.yrow.d .yt i{background:repeating-linear-gradient(135deg,rgba(176,80,60,.55) 0 3px,rgba(0,0,0,0) 3px 7px)}
+.yrow.d .yv{color:#d8b0a2}
+.yaxis{display:flex;justify-content:space-between;margin-top:6px;padding-top:7px;border-top:1px dashed rgba(255,255,255,.16);font-size:10.5px;color:#a08b7c}
+.ycap{margin:14px 0 0;font-size:12px;line-height:1.85;color:#bfae9e}
+.ycap b{color:var(--glow)}
+@media (min-width:900px){
+  .yrow{grid-template-columns:minmax(180px,34%) 1fr 96px;align-items:center;padding:3px 0;column-gap:14px}
+  .yl{grid-column:1;grid-row:1;font-size:12.5px}
+  .yt{grid-column:2;grid-row:1;margin-top:0}
+  .yv{grid-column:3;grid-row:1;text-align:right;font-size:14.5px}
+  .ygrp{margin:16px 0 6px}
+  .yard{margin-top:16px}
+  .yaxis{margin-left:calc(34% + 14px);margin-right:110px}
+}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(228px,100%),1fr));gap:12px;margin-top:22px}
+.act{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:18px}
+.act h4{margin:0 0 8px;font-size:13.5px;color:var(--glow)}
+.act p{margin:0;font-size:12px;color:#c9b6a7;line-height:1.85}
+.act a{color:#f0cd93;border-color:rgba(240,205,147,.35)}
+.cite{margin-top:18px;background:rgba(255,255,255,.05);border-left:3px solid var(--teal);border-radius:0 14px 14px 0;padding:15px 18px;font-size:12.2px;color:#e2d3c3;line-height:1.9}
+.cite b{color:#ece0d3}
+.cite q{quotes:"「" "」";color:#fff}
+#dots button{width:auto;min-width:36px;height:32px;border-radius:16px;padding:0 11px;gap:6px;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+#dots button i{font-style:normal;font-size:10px;opacity:.62;font-family:Georgia,serif}
+#dots button.done i{opacity:.85}
+@media (max-width:640px){.dualnum{gap:8px}.dualnum .cell{min-width:0;flex:1 1 40%;padding:12px}.dualnum .cell span{font-size:10.5px}.dualnum .ne{min-width:18px;font-size:16px}
+  .dtable{border:0;overflow:visible}
+  .dtable table{min-width:0}
+  .dtable thead{display:none}
+  .dtable tbody tr{display:block;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .dtable td{display:block;border:0;padding:0}
+  .dtable td b{font-size:17px}
+  .dtable td:nth-child(3){color:#bfae9e;font-size:11.5px;margin-top:5px}
+  .dtable td:nth-child(4){color:#a08b7c;font-size:10.5px;margin-top:3px}
+  .dtable td:nth-child(4)::before{content:"来源 · "}
+}
+/* ---------- 折叠注释：正文只留一句，细节一键展开 ---------- */
+.fold{margin-top:16px}
+.fold>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--ink2);background:#f1ece2;border:1px solid var(--line);border-radius:20px;padding:8px 15px;transition:.2s}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary:hover{border-color:var(--amber);color:#a4591c}
+.fold>summary::before{content:"▸";font-size:10px;color:var(--coral);transition:transform .2s}
+.fold[open]>summary::before{transform:rotate(90deg)}
+.fold .foldbody{margin-top:12px;font-size:12.5px;color:var(--ink2);line-height:1.95;border-left:3px solid #e8dcc6;padding-left:14px}
+.fold .foldbody b{color:var(--ink)}
+.fold-raw>.foldbody{border-left:0;padding-left:0;margin-top:8px}
+.stage.dark .fold>summary{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#e2d3c3}
+.stage.dark .fold>summary:hover{color:var(--glow);border-color:rgba(255,210,122,.5)}
+.stage.dark .fold>summary::before{color:var(--glow)}
+.stage.dark .fold .foldbody{color:#c9b6a7;border-left-color:rgba(255,255,255,.16)}
+.stage.dark .fold .foldbody b{color:#f2e9dc}
+details.fold[open]>summary{margin-bottom:2px}
+/* ---------- 真实影像：章节题图带 ---------- */
+.wrap{position:relative;z-index:2}
+.ph{position:relative;z-index:1;height:clamp(200px,34vw,270px);overflow:hidden;margin-top:calc(-1 * clamp(60px,9vw,104px))}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:center 38%;filter:contrast(1.05) saturate(1.06) brightness(.99)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,250,242,0) 0%,rgba(255,250,242,0) 62%,rgba(255,250,242,.30) 85%,rgba(255,250,242,1) 100%)}
+#s1 .ph img{object-position:center 46%}
+#s3 .ph img{object-position:center 26%}
+#s4 .ph img{object-position:center 34%}
+#end .ph img{object-position:center 32%}
+#s4 .ph::after{background:linear-gradient(180deg,rgba(246,241,231,0) 0%,rgba(246,241,231,0) 62%,rgba(246,241,231,.30) 85%,rgba(246,241,231,1) 100%)}
+.stage.dark .ph::after{background:linear-gradient(180deg,rgba(47,29,22,.25) 0%,rgba(47,29,22,0) 22%,rgba(47,29,22,0) 60%,rgba(47,29,22,.3) 87%,rgba(47,29,22,1) 100%)}
+#start .ph{display:none}
+.phcap{position:relative;z-index:2;max-width:var(--maxw);margin:8px auto 0;padding:0 clamp(16px,4vw,36px);font-size:10px;line-height:1.6;text-align:right;color:#9a8677}
+.stage.dark .phcap{color:#c0ab9b}
+/* 深色章节的淡影（不遮挡日历与徽章） */
+.phv{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.phv img{width:100%;height:100%;object-fit:cover;opacity:.36;filter:sepia(.2) brightness(.92)}
+.phv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(47,29,22,.46),rgba(47,29,22,.86))}
+
+
+/* ---------- 暖场小元素：纸飞机、家书、纸鹤、麦穗、窗花 ---------- */
+.orn{position:absolute;z-index:0;pointer-events:none;width:clamp(140px,22vw,220px);height:auto;
+  fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;
+  color:#ffd27a;opacity:.08;right:clamp(4px,2vw,22px);bottom:clamp(18px,4vw,48px);transform:rotate(-8deg)}
+/* 角落的小图案：纸飞机、信封、麦穗、窗花 */
+.orn2{position:absolute;z-index:0;pointer-events:none;top:clamp(20px,4.6vw,46px);right:clamp(18px,7vw,66px);
+  width:clamp(74px,11.5vw,120px);height:auto;fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round;color:var(--accent,var(--coral));opacity:.17;transform:rotate(-4deg)}
+.orn2.lg{width:clamp(96px,15vw,156px);opacity:.12}
+/* 标题下的一条手绘波浪线：像小孩画的，不是印刷的 */
+h2.serif::after{content:"";display:block;width:clamp(84px,16vw,120px);height:8px;margin:12px 0 0;
+  background:var(--accent,var(--coral));opacity:.5;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8' viewBox='0 0 40 8'%3E%3Cpath d='M0 5.2 C4 1.4 8 1.4 12 5.2 C16 8.2 20 8.2 24 5.2 C28 1.4 32 1.4 36 5.2' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 0/40px 8px;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8' viewBox='0 0 40 8'%3E%3Cpath d='M0 5.2 C4 1.4 8 1.4 12 5.2 C16 8.2 20 8.2 24 5.2 C28 1.4 32 1.4 36 5.2' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 0/40px 8px}
+.stage.dark h2.serif::after{background:var(--glow);opacity:.6}
+/* 纸胶带：贴在卡片上沿，像手工剪贴 */
+.tape{position:relative}
+.tape::before{content:"";position:absolute;top:-9px;right:26px;width:104px;height:26px;z-index:3;
+  transform:rotate(3deg);border-radius:2px;
+  background:linear-gradient(180deg,rgba(238,203,140,.5),rgba(224,182,112,.38));
+  box-shadow:0 1px 4px rgba(120,80,40,.1);
+  -webkit-mask:linear-gradient(90deg,transparent 0,rgba(0,0,0,1) 3%,rgba(0,0,0,1) 97%,transparent 100%);
+  mask:linear-gradient(90deg,transparent 0,rgba(0,0,0,1) 3%,rgba(0,0,0,1) 97%,transparent 100%)}
+.tape::after{content:"";position:absolute;top:-9px;right:26px;width:104px;height:26px;z-index:3;
+  transform:rotate(3deg);pointer-events:none;
+  background-image:repeating-linear-gradient(96deg,rgba(255,255,255,.25) 0 3px,rgba(255,255,255,0) 3px 9px);
+  opacity:.5}
+.stage>.wrap,.stage>.phcap{position:relative;z-index:1}
+/* 夜色里的萤火 */
+.flies{position:absolute;inset:0;z-index:0;pointer-events:none}
+.flies i{position:absolute;width:5px;height:5px;border-radius:50%;
+  background:radial-gradient(circle,#fff4d2 0%,rgba(255,214,130,.85) 45%,rgba(255,196,96,0) 72%);
+  box-shadow:0 0 10px 3px rgba(255,206,120,.42);animation:fly 11s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translate(0,0) scale(.85);opacity:.22}
+  22%{opacity:.85}46%{transform:translate(16px,-24px) scale(1.1);opacity:.55}
+  68%{opacity:.95}84%{transform:translate(-10px,-12px) scale(.9);opacity:.3}}
+@media (prefers-reduced-motion:reduce){.flies i{animation:none;opacity:.5}}
+
+/* ---------- 点灯音效按钮 ---------- */
+.sfx{font-size:11.5px;line-height:1;padding:9px 13px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#b9a394;white-space:nowrap;transition:.2s}
+.sfx:hover{color:#cfe0ee}
+.sfx.on{color:var(--glow);border-color:rgba(255,210,122,.45);background:rgba(255,210,122,.10)}
+.sfx.off{opacity:.6}
+/* 灯亮起瞬间的弹跳与光晕 */
+@keyframes roofPop{0%{transform:translateY(0)}40%{transform:translateY(-3px) scaleY(1.06)}100%{transform:translateY(0)}}
+@keyframes bodyGlow{0%{box-shadow:0 0 0 rgba(255,210,122,0)}35%{box-shadow:0 0 34px rgba(255,210,122,.95)}100%{box-shadow:0 0 26px rgba(255,210,122,.65)}}
+@keyframes labIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.house.lit .roof{animation:roofPop .5s cubic-bezier(.3,1.4,.4,1)}
+.house.lit .body{animation:bodyGlow .85s ease-out}
+.house.lit .lab{animation:labIn .4s ease-out}
+
+
+/* 宽屏题图裁切（视口更扁，需单独校准主体位置） */
+@media (min-width:900px){
+  .ph{height:clamp(240px,30vw,340px)}
+  #s1 .ph img{object-position:center 38%}
+  #s3 .ph img{object-position:center 6%}
+  #s4 .ph img{object-position:center 16%}
+  #end .ph img{object-position:center 22%}
+}
+</style>
+</head>
+<body data-page-node-id="DLLH1NeHbYQviiXdEbPY9k">
+
+<div data-page-node-id="GbR5vqh645saaOgxyihYyA" id="hud">
+  <div data-page-node-id="XjJ45VyJlokV46tgSqNic9" class="bar">
+    <div data-page-node-id="rKYM3nP9MWSkkeC8uX5Oia" class="brand"><i data-page-node-id="57jVYnCjay0Xui6MOneKmu"></i><!--pnid:SLOsercU4vVtfvkZEzLO8A-->等一盏灯 · 数据闯关</div>
+    <div data-page-node-id="KD9pz0CNaqZjOxtpGHgG2a" class="xpbox"><div data-page-node-id="Vy9NbYlLtxFQhYRglWsz50" class="xpline"><span data-page-node-id="y5l5is3fYb0uKshZrWU7KJ" id="xp-text"><!--pnid:yAw0i7KcKbxt17R4Vqy2Ap-->EXP 0</span><span data-page-node-id="VGk4Eb7LQasFNtbplCmvvO" id="lv-text"><!--pnid:26QpOV9ISHCrvDAEV9fCEc-->Lv.1 见习观察员</span></div><div data-page-node-id="EU4guOvZe7hm0gZ4XUtgGF" class="xptrack"><div data-page-node-id="pNeK55aGa7AdPTkiHiGID1" class="xpfill" id="xpfill"></div></div></div>
+    <div data-page-node-id="AUXIEFGgUNyVhHHn7lmXuI" class="bcount"><!--pnid:hHEeS23GLgYsYfLjOlHPch-->徽章 <b data-page-node-id="ymb3p4GMenVg7I1e3Z1vjK" id="bcount"><!--pnid:6tQd6zGbn7pEiaXK9e3bY5-->0</b><!--pnid:oVDKhJxvSP3VDiqHJngcc2-->/8</div>
+    <button data-page-node-id="5ZmAmwTOySx09LbWfEbbeC" aria-label="开启或关闭背景音乐" id="snd"><span data-page-node-id="cERtxC2HarL5cclp8eKgNH" class="eq"><i data-page-node-id="06jXy0qnKQrF3FgflCphYU"></i><i data-page-node-id="pgkrxwFlXa4bEuRwOocB1p"></i><i data-page-node-id="scyYDxlmMUUV6qO5di6L8q"></i></span><span data-page-node-id="yBh8Raqprf42pVhJFRe8yF" id="sndTxt"><!--pnid:TDfUpN449tr1JtrZQQuj7I-->暖光 · 关</span></button>
+    <button id="bgmSwap" aria-label="换一首背景音乐" title="换一首背景音乐">⇄</button>
+    <button data-page-node-id="UbbnlKEhGPKlvCmcSdfr2z" aria-label="展开关卡地图" id="menu-btn"><!--pnid:5vy4GfxY19PGvAJQdzVqAu-->☰</button>
+  </div>
+  <nav data-page-node-id="dbnnTVWPIutRjmerbGwo9E" aria-label="关卡导航（可横向滑动）" id="dots">
+    <button data-page-node-id="wu4G6RvK9G2oTdhSG1EtbO" data-go="start" aria-label="第 0 站：开场" title="开场"><i>0</i>开场</button>
+    <button data-page-node-id="Jlw0KnUrQ0Ew2UwvjZHNlK" data-go="s1" aria-label="第一关：把数字变成人" title="把数字变成人"><i>1</i>一间教室</button>
+    <button data-page-node-id="3bFsklGNARTSGCbfuoedV0" data-go="s2" aria-label="第二关：两副眼镜" title="两副眼镜"><i>2</i>两副尺子</button>
+    <button data-page-node-id="Un36U0WXe5u6M1FvEQI5aO" data-go="s3" aria-label="第三关：时间拨盘" title="时间拨盘"><i>3</i>十年</button>
+    <button data-page-node-id="eF1wL7ykkVC1CojcckQAcT" data-go="s4" aria-label="第四关：档案卡" title="902 万的档案"><i>4</i>档案</button>
+    <button data-page-node-id="59GyEX4JRdUvVNfPxwCCrW" data-go="s5" aria-label="第五关：十年政策地图" title="政策地图"><i>5</i>政策</button>
+    <button data-page-node-id="2gpH5YF4rvGbdY1LhDXJi8" data-go="s6" aria-label="第六关：万家灯火" title="万家灯火"><i>6</i>灯火</button>
+    <button data-page-node-id="zgpp427wDJHZkjq22bVRpc" data-go="calls" aria-label="特别篇：365 天里的 12 次通话" title="365 天通话"><i>✦</i>通话</button>
+    <button data-page-node-id="pw659IXVN9B66Q0YZpXDqe" data-go="s7" aria-label="第七关：真假判官" title="真假判官"><i>7</i>判官</button>
+    <button data-page-node-id="KOtFRkcHF6MXG6T6fwaL8i" data-go="s8" aria-label="最终关：口径感大考验" title="终极闯关"><i>8</i>闯关</button>
+    <button data-page-node-id="l1XcaCOdjuIMX3gOT64byh" data-go="end" aria-label="结算、数据速览与来源" title="结算与数据速览"><i>9</i>速览</button>
+  </nav>
+  <div data-page-node-id="NEzq22EQ6HYeLnVDdiMO8l" id="scrollbar"></div>
+</div>
+
+<div data-page-node-id="x5RLcbXHPXZbXHmwktlJtA" id="toast" role="status"></div>
+
+<!--pnid:YYXtOj6Nq7nsdqNscxTuMr--><!-- ========== 0 开场 ========== -->
+<section data-page-node-id="un8KVby1kcScdiAeqvl6sh" class="stage dark" id="start">
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false"><defs>
+<symbol id="o-plane" viewBox="0 0 64 64"><path d="M5 32 L59 7 L38 56 L31 36 Z"/><path d="M31 36 L59 7"/><path d="M31 36 L24 47"/></symbol>
+<symbol id="o-letter" viewBox="0 0 64 64"><path d="M7 16 h50 v32 h-50 Z"/><path d="M7 16 L32 37 L57 16"/><path d="M7 48 L23 31"/><path d="M57 48 L41 31"/></symbol>
+<symbol id="o-crane" viewBox="0 0 64 64"><path d="M6 42 L26 25 L38 38 L58 10 L51 43 L30 49 Z"/><path d="M58 10 L61 19"/><path d="M26 25 L30 49"/></symbol>
+<symbol id="o-wheat" viewBox="0 0 64 64"><path d="M32 60 V16"/><path d="M32 22 q-9 -1 -11 -10 q9 1 11 10"/><path d="M32 22 q9 -1 11 -10 q-9 1 -11 10"/><path d="M32 34 q-9 -1 -11 -10 q9 1 11 10"/><path d="M32 34 q9 -1 11 -10 q-9 1 -11 10"/><path d="M32 46 q-9 -1 -11 -10 q9 1 11 10"/><path d="M32 46 q9 -1 11 -10 q-9 1 -11 10"/></symbol>
+<symbol id="o-window" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="9"/><g><path d="M32 23 q6 -8 0 -14 q-6 6 0 14"/><path d="M41 32 q8 -6 14 0 q-6 6 -14 0"/><path d="M32 41 q6 8 0 14 q-6 -6 0 -14"/><path d="M23 32 q-8 -6 -14 0 q6 6 14 0"/></g><g transform="rotate(45 32 32)"><path d="M32 23 q6 -8 0 -14 q-6 6 0 14"/><path d="M41 32 q8 -6 14 0 q-6 6 -14 0"/><path d="M32 41 q6 8 0 14 q-6 -6 0 -14"/><path d="M23 32 q-8 -6 -14 0 q6 6 14 0"/></g></symbol>
+<symbol id="o-spark" viewBox="0 0 64 64"><path d="M32 8 q3 12 12 16 q-9 4 -12 16 q-3 -12 -12 -16 q9 -4 12 -16"/><path d="M50 40 q2 6 6 8 q-4 2 -6 8 q-2 -6 -6 -8 q4 -2 6 -8"/><path d="M14 44 q1.6 5 5 6.6 q-3.4 1.6 -5 6.4 q-1.6 -4.8 -5 -6.4 q3.4 -1.6 5 -6.6"/></symbol>
+</defs></svg>
+  <div data-page-node-id="idtkPg8RqRM6Hl07FjapJE" class="bg"></div>
+  <div data-page-node-id="jVPaxrUjCG7cBp4cI2e3K3" class="inner">
+    <div data-page-node-id="JWehMl0S1jGbHsjy2UNlrC" class="kicker"><!--pnid:tT47F7d9sI8fo2VB4jhJ0s-->中国留守儿童十年数据新闻 · 2016—2026 · 官方数据互动解读</div>
+    <h1 data-page-node-id="jYqlt4aTBGrvR2w6cbtdWf" class="serif"><!--pnid:zNDfuVGjFimgJiAjFL0SPw-->等一盏灯<br data-page-node-id="VtEu9n7D1iFdGYaUTuTjKL"><em data-page-node-id="XOdNCFvTh6TPf5VLRceuEC"><!--pnid:my4Wlu1HNPujU9YMdamGp8-->数一数，那些等在家里的孩子</em></h1>
+    <p data-page-node-id="Qwvs6QWBkco2azcsij03WU" class="sub"><!--pnid:m4pvaMdqGLs6qgFflcUhIi-->这不是一份读不完的长报告。它是一场 8 关的小旅程：猜一个数字、点亮一间教室、换两副"尺子"、拨动十年、翻开档案、点亮灯火，最后带走的不是结论，而是看懂数字的能力。</p>
+    <div class="dualnum" aria-label="两个关键数字的口径对照">
+      <div class="cell"><b>902 万</b><span>2016 年 · 民政登记口径<br>首次全国摸底排查</span></div>
+      <div class="ne" aria-hidden="true">≠</div>
+      <div class="cell"><b>4177 万</b><span>2020 年 · 人口普查口径<br>七普微观数据测算</span></div>
+    </div>
+    <p data-page-node-id="Qwvs6QWBkco2azcsij03WU" class="sub" style="margin-bottom:26px;font-size:clamp(13px,1.7vw,15.5px)">这两个数字常被并列成"从 902 万涨到 4177 万"。其实它们不在同一条时间线上：一个数的是"谁需要被纳入有效监护"，另一个数的是"谁被人口流动改变了童年"。它们不能相减，也不能说成"涨了四倍"——这正是这趟旅程要教的第一件事。</p>
+    <div data-page-node-id="caRv012rbHvPDddM2fNg6W" class="guess">
+      <div data-page-node-id="nlwEzhT8nOdPSPqZaRQAHd" class="q"><!--pnid:BMHz0vXXpCfKAOd83BRYnj-->先来猜一猜：2016 年，中国第一次把"农村留守儿童"数清楚，官方公布的是多少人？</div>
+      <div data-page-node-id="xLrZ4TQAbmzMjCChjpu4k8" class="tip"><!--pnid:jjtpenqLSTW9CATbNtezZQ-->凭直觉选一个，选错也没关系——这一关就是为"意外"而设的。</div>
+      <div data-page-node-id="UIPktdRPmxSYxiGcWVlLI3" class="gopts" id="gopts">
+        <button data-page-node-id="rSiwyyb5puvnxtnVd3oeWD" data-v="90"><!--pnid:mHyU9cBb7erUVTao0X4Fjm-->90 万</button>
+        <button data-page-node-id="H9ddG2I2yMutmFfwheEPbK" data-right="1" data-v="902"><!--pnid:ZzR6MJHa7lsFTcvFbg8laN-->902 万</button>
+        <button data-page-node-id="4lnSN5QyMPC0G2DX3ULcNX" data-v="6102"><!--pnid:qhTDYCY3utNpIY0rixGa7F-->6102 万</button>
+        <button data-page-node-id="G8Xo2G0FklLjCchCL84Obb" data-v="9020"><!--pnid:nc4glfeUz1a1trCdlZyXiL-->9020 万</button>
+      </div>
+      <div data-page-node-id="ij9CDDHgCkT0mjRDVA5wm6" class="gresult" id="gresult">
+        <div data-page-node-id="9Ujiqix3szFb5ZX7j443fO"><b data-page-node-id="Zq5fiAn5modH4gTr6HloWW"><!--pnid:tL0GzJAdzZiuAXa8cgMFMD-->902 万人。</b><!--pnid:JZ4xsiaMBMnUPpZqqjbERK-->2016 年 11 月 9 日，民政部公布首次全国摸底排查结果。你可能见过"6102 万"这个数字——那是更早的研究按另一套定义推算的；定义不同，答案就不同。这正是这场旅程要解开的第一件事。</div>
+        <div data-page-node-id="VvuXK5NFzgbbIQFID8xPyc" style="margin-top:14px"><button data-page-node-id="UzJFS9PwezDVaoFPwhYP6X" class="btn warm" id="go-btn"><!--pnid:kLuXJZGsywMeswjuY8ax5F-->开始闯关 →</button></div>
+      </div>
+    </div>
+    <p data-page-node-id="1S5V3MBBAMRYMsJNXfucoh" class="note" style="color:#b9a394; margin-top:20px"><!--pnid:RQNX7J1uEcrEBewtAsy2Hv-->本页所有数字均来自国务院、民政部、国家统计局、联合国儿童基金会驻华办事处等官方公开发布，每一条都可在文末回到原文。</p>
+  </div>
+  <div data-page-node-id="oet6FWclUf90X4iU1Va6FT" class="credit"><!--pnid:noYoCFhxYUO8JxgxekaOXF-->封面图：新华社记者 万象 摄（《心中流淌的歌——山区留守儿童的千首童诗》，2022）</div>
+</section>
+
+<!--pnid:EO3aVxK7ooiH3ycXVdTBKa--><!-- ========== 1 一间教室 ========== -->
+<section data-page-node-id="Jvpyj0cTkrNjbeY5vbIAA8" class="stage" id="s1">
+  <div class="ph"><img alt="" decoding="async" fetchpriority="high" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HbmdbzJjyohrZBx7YKUc1TPxnkE"></div><div class="phcap">贵州从江中寨教学点，开学后的课间操。新华社记者 杨文斌 摄，2024 年 9 月</div>
+  <div data-page-node-id="BSMYcbnIYJOr2Ozd3Ixlfe" class="wrap reveal">
+    <div data-page-node-id="AcUAIafbbThF3O5i5rO4Mx" class="chip"><em data-page-node-id="6xJfHqipG0KjqOdu4VkoDH"><!--pnid:RJ1FEytOTN0XGBkFAm4fr7-->1</em><!--pnid:Qy7WFmYp1y3wr1nKbSk3CG--> 第一关 · 把数字变成人</div>
+    <h2 data-page-node-id="jYefPoqzuyn86dQa9Z0FVS" class="serif"><!--pnid:EpUCXRKvRSN3nZFsc6foGC-->如果把 100 个孩子排进一间教室</h2>
+    <p data-page-node-id="QlqSwTVl53VTfUK5Q9bg21" class="lead"><!--pnid:2bNglW6tyKG3q48uTzQ7vq-->"6693 万"太大了，大到没有感觉。我们把它换成 100 个小人：每一个亮起来的，都是一个父母不在身边、或跟着父母漂泊的孩子。点一下按钮，把灯点亮。</p>
+    <div data-page-node-id="dGqzRq5XVwcCCvzhqJY9Ri" class="seg" id="cseg"><button data-page-node-id="NOHelLNEaYTgjwhK0uzfo9" class="on" data-n="38" data-t="农村儿童"><!--pnid:DOvK3XMCVWeFBRlC7xqAw1-->农村孩子（2020）</button><button data-page-node-id="PEarpuiA9bQTzDIbAkpr3d" data-n="46" data-t="中国儿童"><!--pnid:84s0F5EADMPXzVVSC2N4FG-->全国孩子（2020）</button></div>
+    <div data-page-node-id="W5mAiqvNExF7msjXovvRu0" class="classroom tape">
+      <div data-page-node-id="eAsc9IBIkJvV9CkCbbX7jr" class="card people-card">
+        <div data-page-node-id="PvfiVnKHVKip3UmBO6G0GY" aria-label="100 个小人示意图，按官方比例点亮" class="people" id="people"></div>
+        <div data-page-node-id="gY9IbXY30ORARDY81sTeQE" class="people-num"><span data-page-node-id="8aGNlwHxUZuEobDKg1XSMa" id="pnum"><!--pnid:vfzLxT5B9PIAUdvbx68Nwx-->0</span><small data-page-node-id="f8bH5yVYDlSQIJrxGcPufd" id="punit"><!--pnid:VRhdO8aXPjvDn1GAsktupP-->/ 100</small></div>
+        <p data-page-node-id="jhlbfpLyGg3vrfb4GUGT46" class="bigfact" id="pfact"><!--pnid:SbmKvpDZVzPDLZZ0BYyLp7-->点击上方按钮，点亮这间教室。</p>
+        <div data-page-node-id="BbQMmIaUjZvDGirJILxmiS" style="margin-top:16px"><button data-page-node-id="sJnLOgjiOG9BD9CZLWXrVh" class="btn warm" id="light-class"><!--pnid:3o0DbDOiRCZw5VRzD8o6bn-->点亮教室 ✦</button></div>
+      </div>
+      <div data-page-node-id="emJ68yvJep4KEyHO6EZAJF" class="card story">
+        <div data-page-node-id="LOwi88bv1BCnjBsxDnb3SA" class="chip" style="margin-bottom:14px"><em data-page-node-id="aslDCzdeDTBkcgDO5FawwY"><!--pnid:DSOVtIrWWcRObkl9kgZlRZ-->✦</em><!--pnid:khwThbTZF72eFzhy3XWpAU--> 换个说法</div>
+        <p data-page-node-id="c1eeiOK4QRmJsXWLZ6t1gj" class="quote" id="story-quote"><!--pnid:QnD1PbMpoNQZ2JEd3mgFw5-->"每 10 个农村孩子里，将近 4 个，父母不在身边。"</p>
+        <p data-page-node-id="xhlCREUFQLrjI9hN6QkcEB" id="story-p"><!--pnid:qzt1ncymnhE2s6ZnOBDQ1V-->2020 年，农村留守儿童 4177 万人，占全部农村儿童的 <b data-page-node-id="i5RlRWib6QpHTo11epaWbm"><!--pnid:D9u6XhxqgsV6ZaYbmYmEeI-->37.9%</b><!--pnid:FguuQ7ouFEudyAmB1cdj6R-->。这不是抽样估的，是基于第七次全国人口普查微观数据，由国家统计局与联合国儿童基金会、联合国人口基金共同发布的报告测算的。</p>
+        <p data-page-node-id="KGZWqFTUShdizhkUXRkjxw" style="color:var(--muted); font-size:12px; margin-top:14px"><!--pnid:Vx6jTfuxiUotUDX5MqFNW6-->切换到"全国孩子"看看另一种说法：把流动儿童也算进来，2020 年受人口流动影响的儿童合计 1.38 亿人，占中国儿童总人口的 <b data-page-node-id="mQded1LonBsLZE6SYK4Fdb"><!--pnid:ORC6Mefs7Fy1fKc9O7Jy6t-->46.4%</b><!--pnid:s9KG3TdUZD0NL7H1iOf7j4-->——接近每 2 个孩子里就有 1 个。</p>
+        <div data-page-node-id="lbl8QXBp52NgP2bOU8Mz8a" style="margin-top:14px"><span data-page-node-id="foPUWZzMPmSrpjLxLrXZQW" class="src"><!--pnid:7d4bG22Y4nqUDw3iLX7uor-->国家统计局 / UNICEF / UNFPA · 2023-04 报告</span><span data-page-node-id="YpGfPCsg9EdXlmDHOBrOSF" class="src"><!--pnid:ol0Lcym6hgpRY1MInwNsnf-->中国政府网 · 新华社 2024-09-03</span></div>
+      </div>
+    </div>
+    <p data-page-node-id="muORMDwAPkkjOzhWrlV34w" class="note"><!--pnid:9y9nPUOcV308vyqdY6Yx6f-->示意说明：100 个小人为等比例示意（38 个对应 37.9%，46 个对应 46.4%），用于帮助感知比例，不代表抽样个体。</p>
+  </div>
+</section>
+
+<!--pnid:wXTLuyB9TBmS28Qj7C2LXj--><!-- ========== 2 两副眼镜 ========== -->
+<section data-page-node-id="2spFMy1pipCtBEbmeQbllj" class="stage" id="s2">
+  <svg class="orn2" viewBox="0 0 64 64" aria-hidden="true"><use href="#o-letter"/></svg>
+  <div data-page-node-id="HGGUHh4fKGyHA5G07zUlj7" class="wrap reveal">
+    <div data-page-node-id="GOkx2HkVdHXFIWX4GLR3X2" class="chip"><em data-page-node-id="CNt5780ciZ7KFh5W5XcQNG"><!--pnid:AzsSn4572LZ5Vc0HFVS9tg-->2</em><!--pnid:oPBP3M2IYg40LcXASdWQma--> 第二关 · 两副眼镜</div>
+    <h2 data-page-node-id="iDnI6tSE4ailonySG85Lgz" class="serif"><!--pnid:rCI2zNLF5lZ7LmUsVJT2kf-->同一群孩子，换一副尺子，数出两个答案</h2>
+    <p class="eyeline">643.6 万和 4177 万，说的是同一批孩子</p>
+    <p data-page-node-id="A1Oep2dcBkHgT0eH8n7oyk" class="lead"><!--pnid:Z1UNL4Jk5yCAV2NHfWDacf-->这是全篇最容易被误读、也最重要的一关。"留守儿童"不是一块固定大小的蛋糕：国务院文件与人口普查，各自为了回答不同的问题，划了不同的边界。</p>
+    <div data-page-node-id="wNdAEMJG9mtVH6jYYNxdZ4" class="lens-switch" id="lensbtns">
+      <button data-page-node-id="xgAH6nZLmzfZ2jMMQUHJwz" class="lens-btn a on" data-l="0"><div data-page-node-id="pCaeTDbEFXO7xzO2bM8Ivq" class="ic"><!--pnid:bdUCjMw36WgLWndiXrglaI-->A</div><strong data-page-node-id="OMd3yaEE4XuJi1UMRqlByH"><!--pnid:ExIhh8cSwdKVztpQEm06w5-->民政登记口径</strong><span data-page-node-id="t9pC8N0kM0Ha7ObMfF2yeK"><!--pnid:G7mCfn7lC4jkQwhxJpKTSq-->回答"谁需要被纳入有效监护"</span></button>
+      <button data-page-node-id="LC7TZrL63fCApaH2bnnmq3" class="lens-btn b" data-l="1"><div data-page-node-id="oy6zOvjLwLCh2WElqIo8Jr" class="ic"><!--pnid:Jtk1G2Kw99VsUIcRpSbyfk-->B</div><strong data-page-node-id="HkpnQS2nTh2GBzSwLUN7EG"><!--pnid:N9QzYifCQS3PNcayyLhP5M-->人口普查口径</strong><span data-page-node-id="U9wgaNgZv5YlF2d3XDk1cq"><!--pnid:DCoFDvyI4oUIn3t8fShSDo-->回答"人口流动影响了多少儿童"</span></button>
+    </div>
+    <div data-page-node-id="txpHEayvvllUC4qD9M0AFY" class="lens-stage">
+      <div data-page-node-id="DHQCEoMb0kE7fNDSaa3qGh" class="head" id="lens-head"><!--pnid:CqiKna868wPEksuKRx7mA0-->A · 民政登记口径 · 2020 年底全国农村留守儿童</div>
+      <div data-page-node-id="nuaJqGzDyo576A2tY81KBK" class="lnum"><span data-page-node-id="Il2kmqHt0VqyDonqs9adkk" id="lens-num"><!--pnid:rLbA3L6PiU653NJKvWAIJF-->643.6</span><small data-page-node-id="c25qKpFCcSjVf1l1VQJn9M"><!--pnid:tDY0vN0AySGIZPqy7qGNEz-->万人（约 644 万）</small></div>
+      <div data-page-node-id="1Y93ZoUAtSlMPn8OoD8w4Q" class="lbar"><i data-page-node-id="7YbqVsBPT7edc3ZNAkWtPs" id="lens-bar"></i></div>
+      <div data-page-node-id="6vTA91kKSZgkm4eNdUgjnf" class="lscale"><span data-page-node-id="INTjW9WIu2LaWDYsP4uuKP"><!--pnid:6BpbvjGK5mJKOdIE6YtTzN-->0</span><span data-page-node-id="UvZXhcEOOLtEqVbkSqSiYH"><!--pnid:7KyKhRKTeXvt1HrcCrKz7a-->同一把尺子：2020 年，两种口径下的农村留守儿童</span><span data-page-node-id="dp9tbreH6sr5O2zoCcBMWE"><!--pnid:l3ykbYpEfKYCEgHAACRPXo-->4177 万</span></div>
+      <p data-page-node-id="i9lYlzglAJyNW3U3k1wUtr" class="ldesc" id="lens-desc"><!--pnid:2jUbsSic7LmZWOYgoXUzQO-->依据《国务院关于加强农村留守儿童关爱保护工作的意见》（国发〔2016〕13 号）：父母双方外出务工或一方外出、另一方无监护能力，无法与父母正常共同生活的<b data-page-node-id="zXAqud42nDvEslAvdDWWHC"><!--pnid:OARTwmT77G7R9g2yaEGRLv-->不满 16 周岁</b><!--pnid:vxH0rz6JUigkKBOpeIbSnk-->农村户籍未成年人。用途是逐人建档、落实监护、控辍保学。</p>
+    </div>
+    <div data-page-node-id="nCx8fhB26AWBENW7RZtOhj" class="dimgrid" id="dims">
+      <div data-page-node-id="ylfMqBIjREaG9syeVQcJs6" class="dim"><div data-page-node-id="VCVNHwBbZbpZlSttYnbE9G" class="t"><!--pnid:f81J8ux0yqWJ6ihYLRWnFi-->年龄</div><div data-page-node-id="JEvMBLBZNPqqAcbtCS5mVi" class="r"><i data-page-node-id="FCJcovFkaI0ts9Z9INCbU1" style="background:var(--blue)"></i><span data-page-node-id="4zr6O5foXVJZJHbWY9I1xt"><!--pnid:5jl2uAHPB0WDJfS4DY4Egp-->A：不满 16 周岁</span></div><div data-page-node-id="a14b1nwhfwbQkTJa7dOYKl" class="r"><i data-page-node-id="l711TLRveMSicm0F4cjFSA" style="background:var(--coral)"></i><span data-page-node-id="p5tg0Kf34Plvzr7eTFbSP9"><!--pnid:Y4yG0chp3hCA25hKxPOy0v-->B：0—17 岁</span></div></div>
+      <div data-page-node-id="zcIpLJTLVx31lwWoCnoMTe" class="dim"><div data-page-node-id="jkN6yjoiWY7NGrJygpAljx" class="t"><!--pnid:TzoNB9wwdVU5Yhne5cxnhA-->父母外出条件</div><div data-page-node-id="6RXKhjUxhXjX6teS39evtf" class="r"><i data-page-node-id="lOTe4JvzZ7D5UqiMzNTEsq" style="background:var(--blue)"></i><span data-page-node-id="BNtgdPyE88Z0UHBNBDAD7x"><!--pnid:xXXyUvtG0VfkT6ZrBHsqDp-->A：双方外出，或一方外出且另一方无监护能力</span></div><div data-page-node-id="Q2mRrwWxUqSH4bz2mNZifg" class="r"><i data-page-node-id="FhZW4s59Y0zrqDl54AyBjO" style="background:var(--coral)"></i><span data-page-node-id="V9UGM4kFvypLFtMM7Vf458"><!--pnid:QiFl0p5cZ8zuTQWunbcfH5-->B：任一方跨乡镇街道外出半年及以上</span></div></div>
+      <div data-page-node-id="udaclZlt21sSSP6PQEGxm3" class="dim"><div data-page-node-id="76nFxsPWFhJiGTPhyUQsyv" class="t"><!--pnid:7eebucb33UOVWs7FAHywKQ-->城乡范围</div><div data-page-node-id="1oYH6GDKfcUBLi8ehbgwcq" class="r"><i data-page-node-id="LtFoHFAzKlHgzgtNg1JRMS" style="background:var(--blue)"></i><span data-page-node-id="rvpNh1WIG9ZkFXnC86RB1h"><!--pnid:pMUas6uFbuz6kyjxYLgo4C-->A：仅农村户籍</span></div><div data-page-node-id="ucQuA9CXLzYLw1tibPL0Yy" class="r"><i data-page-node-id="JZD5M0kslw3BCuQWfhLvjd" style="background:var(--coral)"></i><span data-page-node-id="aiRAkd7QB9SuYFGdZnkxZh"><!--pnid:wazyIApHk0KlIezwEhtfvA-->B：农村 + 城镇</span></div></div>
+      <div data-page-node-id="icxnu9ZvxhEXABDkQwR7Oc" class="dim"><div data-page-node-id="XbAvdIhuqFelkfuCqO9PbJ" class="t"><!--pnid:fHjfVdrYecZONEjgih5stn-->怎么数出来的</div><div data-page-node-id="xdiwpU8K9oMV1umfohz8zy" class="r"><i data-page-node-id="qc1Yk4olkPnO6Y3YjzMfmb" style="background:var(--blue)"></i><span data-page-node-id="wWqertJLXDkFVgwngfSmvE"><!--pnid:dWwfcNO7a3ItJubxWXHxHx-->A：逐村逐户入户摸排、一人一档</span></div><div data-page-node-id="ZEsXtBtDCrVFpeTNEFtKtr" class="r"><i data-page-node-id="DMb9A45poxrGR6uvUgjDez" style="background:var(--coral)"></i><span data-page-node-id="l2NKSImr0kLg01U3ejIfEW"><!--pnid:rCTW7cg7d3ZgIxev3J0ycO-->B：人口普查微观数据测算</span></div></div>
+    </div>
+    <div data-page-node-id="13HbEZ0ypcfXdfWETFXDlc" class="callout"><b data-page-node-id="pLblPookkBX9k8afLvzLCa"><!--pnid:jequI26KCoRnAamDPJgtLl-->官方报告自己写明了这个差别：</b><!--pnid:zFGhK1JUxJV8vNY5HUds71-->《2020 年中国儿童人口状况：事实与数据》注释指出，民政部按国发〔2016〕13 号口径发布的同期数字为 643.6 万人（常被写作约 644 万），而报告按普查口径测算的 2020 年农村留守儿童为 4177 万人。两者不是"互相矛盾"，而是"不同问题、不同答案"。</div>
+    <details class="fold"><summary>两条"落差"到底怎么解释：6102 万 → 902 万、902 万 → 643.6 万</summary><div class="foldbody">关于最常见的两个"落差"，这里一并说清：<b>① 6102 万 → 902 万</b>：6102.55 万是 2010 年第六次全国人口普查数据推算、2013 年 5 月由全国妇联发布的《我国农村留守儿童、城乡流动儿童状况研究报告》按"父母一方外出、0—17 岁"旧定义得出的结果，并不是 2013 年的现状；民政部解释，与 2016 年摸排的 902 万之间主要差在定义，另有城镇化、扶贫攻坚、户籍制度改革、随迁子女就地入学、返乡创业等带来的实际减少。<b>② 902 万 → 643.6 万</b>：两者同为民政登记口径，但时点不同（2016 年摸排 / 2018 年底 697 万 / "十三五"末 643.6 万）；643.6 万在民政部不同答复中曾被标注为"2019 年底"与"'十三五'末"，本页统一写作"643.6 万（约 644 万）"，具体时点以原始答复函为准。<span data-page-node-id="cJqmvTryuSSIFtIbSZCiZa" class="src" style="margin-left:6px"><!--pnid:KZKsMpLfQz2TNXBf6g5I89-->中国政府网 · 国发〔2016〕13号</span><span data-page-node-id="5QOTJvDUMeeweTPNFTZM08" class="src"><!--pnid:NDXtsRxHiTBgtf7AqWw09x-->民政部 · 2016 摸排通报及答记者问</span><span class="src">全国妇联 · 2013-05 研究报告</span></div></details>
+  </div>
+</section>
+
+<!--pnid:3vmLzC8lOThqFIGjtLSTcP--><!-- ========== 3 时间拨盘 ========== -->
+<section data-page-node-id="lpnCoHh3vkmjU5jAWuldAS" class="stage" id="s3">
+  <div class="ph"><img alt="" decoding="async" fetchpriority="high" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BPGLb1ZFnoQqtwxTtJicgtUhnEd"></div><div class="phcap">中寨教学点的课堂上，老师讲完故事，孩子们在跟读。新华社记者 杨文斌 摄，2024 年 9 月</div>
+  <div data-page-node-id="G9Jo8ysJNqFl6iWoPlSZA2" class="wrap reveal">
+    <div data-page-node-id="4fb9dATJo4ATindEtGif6l" class="chip"><em data-page-node-id="U9W4ZuaqSGNyJ5LrVtZs9N"><!--pnid:pFSwxiQAnT9P3M5eL1KZNr-->3</em><!--pnid:JblnIBz7kbdaJ85JwF2GAT--> 第三关 · 时间拨盘</div>
+    <h2 data-page-node-id="ArxQVkEkCaMLkzkudEXxDl" class="serif"><!--pnid:wHD1QuwxQkt1QiO6By8cU3-->拖动它，看十年怎么走</h2>
+    <p class="eyeline">一条往下、一条往上，两个都是真的</p>
+    <p data-page-node-id="DHfD5o8mmFNj2QD9OZxUyv" class="lead"><!--pnid:Sf4gvlC6oTssjaMftrZnxv-->拖动滑块，或点击柱子：每个年份的官方表述、发布机构与时点，都在下面这张卡里。</p>
+    <div data-page-node-id="WwRwEcYH8f5r54swK3NGPC" class="seg" id="dseg" style="margin-bottom:18px"><button data-page-node-id="XFKL72iAYRo3M9HM1P3tQQ" class="on" data-d="0"><!--pnid:LVuTVeBZ2C1lQrGA6O3b9q-->A · 民政登记口径</button><button data-page-node-id="ZFBZ9x8fwjNYrJrJXzDf93" data-d="1"><!--pnid:8AMlb8zoaDw7CVsluCVgae-->B · 人口普查口径</button></div>
+    <div data-page-node-id="ftKulDOJMq541TeQZQZ866" class="card dialbox">
+      <div data-page-node-id="xbqVM4ozG2BopmHHDuAeIg" class="dial-head"><div data-page-node-id="PaftyRYvD4w8dAWQuIiuUJ" class="dial-year"><span data-page-node-id="6AkYmSYkaeXPYYATPCpckF" id="dial-year"><!--pnid:K9wykbuVD9P62PFf9Uas7g-->2016</span><small data-page-node-id="BUKo3ObT1xpXBPt0tLbayM" id="dial-tag"><!--pnid:APTJVy8JSShrM1TR0EOSHa-->首次全国摸底排查</small></div><span data-page-node-id="6uCfMesnZUjKicDPAAUUtk" class="pill" id="dial-pill"><!--pnid:aSfDyCeKmhnlDzShfaOSuC-->单位：万人</span></div>
+      <input data-page-node-id="DYCo3Cpipn5UPOPYjJQMth" aria-label="年份滑块" id="dial" max="2" min="0" step="1" type="range" value="0">
+      <div data-page-node-id="Tr19mFAr4ZdVmMVx34Vgp7" class="ticks" id="ticks"><span data-page-node-id="dUazykVe53sdNJBPfJhSto"><!--pnid:fGnLWKCSCJtuB6sly6jdar-->2016</span><span data-page-node-id="NG18XNuRaRTMEIk7PBquxs"><!--pnid:4DiwkrO7Ea4iiin6ApM3Kv-->2018 年底</span><span data-page-node-id="hmvQtHblaFziGZIjWciIcK"><!--pnid:s0A9OD3yTKz88PoP90vZiF-->"十三五"末</span></div>
+      <div data-page-node-id="hw18jbLWNTjZiFX8LTq6PL" class="dbars" id="dbars"></div>
+      <div data-page-node-id="aFu10TH9IxKzecMe4xMaKr" class="legend" id="dlegend"><span data-page-node-id="Th84f6PBPJUq66xOJfPhjx"><i data-page-node-id="ctFaq0uHvSaP52T2ktS5Iz" style="background:linear-gradient(180deg,#ef8a63,#d2543a)"></i><!--pnid:JrjLL8wZOLG46XkZOt5VNd-->农村留守儿童（国发〔2016〕13 号定义）</span></div>
+      <div data-page-node-id="ojLbmJQ7LsDWNjz2TVcaBV" class="dinfo"><b data-page-node-id="3xnxvJemactcsZBnOwZBO0" id="di-t"><!--pnid:3SgoDa0aOF6T0rPrJQ1mK6-->点一根柱子，或拖动上面的滑块</b><br data-page-node-id="aBTocjXF5s8EURSl80PCpa"><span data-page-node-id="t9a8YQvceIjY94dGN90AA9" id="di-b"><!--pnid:f3HHbJpnM5c9Me20scXBAf-->查看该年份的官方表述与发布来源。</span><br data-page-node-id="N9Aiy3VvlcZwOGSAICZns9"><span data-page-node-id="MtmK04i1BeLjSNHFZmVtU0" id="di-s" style="color:var(--muted); font-size:11.5px"></span></div>
+      <p data-page-node-id="G8YT5Ufi1possNptrZynmy" class="note" id="dial-note"><!--pnid:mhqZdM0EBIhN432HcMl2ez-->这三个点不是连续年度统计——民政部 2025 年 1 月答复公众咨询时明确，"留守儿童指标未纳入现行民政事业统计调查制度"，勿连成曲线，也勿自行推算"最新年度数字"。</p>
+      <div data-page-node-id="z2CGfBgcLQw5IlIg8c1lqe"><span data-page-node-id="hQ0EbfjzkH2Dz8v1INBFRA" class="src"><!--pnid:GGfzQ1GHLb0M1ZkltTiEex-->民政部 · 2016-11-09 摸排通报</span><span data-page-node-id="sppBLHQM3qC1gs3tF0iJzE" class="src"><!--pnid:XoLVNT2MznE99c9wgeq0ND-->民政部提案答复函（2018 年底 697 万）</span><span data-page-node-id="Fa0hBqaBbnfQlVdZsKeRpN" class="src"><!--pnid:D4yDfyUsjgACdcTdsnEgN2-->国新办 2021-02-23 发布会 / 民政部答复函（643.6 万）</span><span data-page-node-id="1SyAQ3CHctrt1Tc9tn10jL" class="src"><!--pnid:nypmRkHTjgA1tpNMGm6rCC-->民政部 · 2025-01-09 咨询答复</span></div>
+    </div>
+    <div class="pivot">
+      <h3 class="serif">十年里最大的变化，是孩子换了地方等父母</h3>
+      <p>官方报告里最容易被忽略的一行：<b>2020 年，流动儿童 7109 万，已经超过留守儿童 6693 万</b>。而在 2010 年，还是留守儿童（5491 万）明显多于流动儿童（3581 万）。</p>
+      <div class="bars">
+        <div class="brow a"><div class="top"><span>2010 年 · 流动儿童</span><b>3581 万</b></div><div class="tr"><i style="width:44.8%"></i></div></div>
+        <div class="brow a"><div class="top"><span>2010 年 · 留守儿童</span><b>5491 万</b></div><div class="tr"><i style="width:68.6%"></i></div></div>
+        <div class="brow b"><div class="top"><span>2020 年 · 流动儿童</span><b>7109 万</b></div><div class="tr"><i style="width:88.9%"></i></div></div>
+        <div class="brow b"><div class="top"><span>2020 年 · 留守儿童</span><b>6693 万</b></div><div class="tr"><i style="width:83.7%"></i></div></div>
+      </div>
+      <p style="font-size:11.5px;color:#b9a394;margin-bottom:14px">柱长按同一标尺等比缩放（8000 万 = 100%）；2010 年留守儿童 = 农村 3970 万 + 城镇 1521 万。</p>
+      <p>2024 年 9 月，国家层面首次为<b>流动儿童</b>出台专门文件（民发〔2024〕35 号）——关注点从"留在村里的孩子"扩到"跟着父母漂在城市里的孩子"。</p>
+      <span class="src">国家统计局 / UNICEF / UNFPA · 2023-04 报告图表 13</span>
+      <span class="src">中国政府网 · 民发〔2024〕35 号</span>
+    </div>
+  </div>
+</section>
+
+<!--pnid:rbecwI8Il3uANDhrE9kRs9--><!-- ========== 4 档案卡 ========== -->
+<section data-page-node-id="6M1A0rN823asdaLJ6kmfR6" class="stage" id="s4">
+  <div class="ph"><img alt="" decoding="async" fetchpriority="high" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TaYcbRYGxoSMuKxaarJcmcMAnvh"></div><div class="phcap">老师到学生家中家访——日常照看孩子的，多是祖辈。新华社记者 杨文斌 摄，贵州从江，2024 年 9 月</div>
+  <div data-page-node-id="FOIpkf8LyixuRAluelqWy9" class="wrap reveal">
+    <div data-page-node-id="jpYHuEFAAQhbnEhu8sLCph" class="chip"><em data-page-node-id="NhhfeVM0tnS6ZJsJFgCS5i"><!--pnid:9voLa45l5NM4KoOLukBHHJ-->4</em><!--pnid:QQYWLv183XqS2U6H7mNVfP--> 第四关 · 翻开 902 万的档案</div>
+    <h2 data-page-node-id="J2xbpo2uCDTodMI7bVeXaZ" class="serif"><!--pnid:czu5j4A6wITYhxZL31OgIQ-->第一次看清：他们是谁、多大、在哪</h2>
+    <p data-page-node-id="TnFFYLatDmUqc8fbNOFUqW" class="lead"><!--pnid:RmEqkn4uaB9nWvdfNekLgY-->2016 年 3 月起，民政部、教育部、公安部组织全国首次农村留守儿童摸底排查：逐村逐户入户调查、逐人填表造册，县级比对核实、逐级上报。四张档案卡，点一下翻开。</p>
+    <div data-page-node-id="Xtv3knqc7fAHUQ2Wy4a0Qk" class="flips" id="flips">
+      <div data-page-node-id="dFl4DSCjHERYheWyY5FOwz" class="flip" data-f="0"><div data-page-node-id="fRHMBCJbOO3kv4YBKlZo9f" class="inner"><div data-page-node-id="aImkRt9NlbnPKKRCoqIkmN" class="f"><div data-page-node-id="eNWsVuwNEsjHVsyZZZjLVy" class="n"><!--pnid:t5WUkxaJdC09k9eIg7CAxy-->01</div><strong data-page-node-id="RfSo9djaqYLwf3Mlr26hLb"><!--pnid:6vJFtt6pxb89Mlo7JFOPyB-->谁在照看他们</strong><small data-page-node-id="NjZ9tBPFSzkzVFTFAOgtaQ"><!--pnid:D5imrOmyDrBTJsjXViT7F9-->点击翻开</small></div><div data-page-node-id="nAPZ2rk6riuEPn4eWkC5tu" class="b"><div data-page-node-id="23cAvVXySlai6swoOLZ8zq" class="big"><!--pnid:apD4i7BamvAcLLfbrUYQDs-->89.3%</div><p data-page-node-id="07Oj4AorKn4mJ64cslZVie"><!--pnid:hVgiNU6HpWd9mUkE47kJwE-->由（外）祖父母监护，约 805 万人；亲戚朋友监护 3.3%，无人监护 4%（36 万），一方外出、另一方无监护能力 3.4%。另有近 32 万由祖辈或亲朋监护的儿童监护情况较差。</p></div></div></div>
+      <div data-page-node-id="dkQPzHdhTFlyIevM37mrWF" class="flip" data-f="1"><div data-page-node-id="AO8caYwcd1DcCbmkHhnptq" class="inner"><div data-page-node-id="oSWwn7Hq8wknBgiQpUpAfu" class="f"><div data-page-node-id="w5CzA9itrc3nt2ccBMEwSo" class="n"><!--pnid:bhxUmMFpYxPbtIBjYfDno3-->02</div><strong data-page-node-id="ReMgfKwdFdPSJrEUAx8oZA"><!--pnid:b6CCCHFPe8qE1dCeqxKBex-->他们多大</strong><small data-page-node-id="z86uDQDKrTk7bAIGTGcgFH"><!--pnid:Kp2S29UP54vHfrMW9Mhm6n-->点击翻开</small></div><div data-page-node-id="IxCTuZymTD8JyEVWnKLgQM" class="b"><div data-page-node-id="DCyIuQmxHcJXbDNzJ9UdzZ" class="big"><!--pnid:efNZfvMCxUFS3gpLXw693V-->62.0%</div><p data-page-node-id="ioxxlHJ8YxHRxtOlaYVrHe"><!--pnid:Fw5rOuuytSlHpaNH8ZKk9K-->6（含）—13 周岁，559 万人，正是上小学的年纪；0—5 周岁 250 万（27.8%）；14（含）—16 周岁 92 万（10.2%）。</p></div></div></div>
+      <div data-page-node-id="c3vh3mRyMhgui7GEkBpoKx" class="flip" data-f="2"><div data-page-node-id="VIziy9EAexMp30TiH9s6Y5" class="inner"><div data-page-node-id="mL73LVukQJANdqsTw2cK01" class="f"><div data-page-node-id="VjlAF1wWbaHdP89g5IqNkw" class="n"><!--pnid:RP6p0oT0uBtamWcTfd97XR-->03</div><strong data-page-node-id="fSA7HbZJBWCIP8bku8wDJ3"><!--pnid:r567qPeAs80wsI2Exn5OfU-->他们在哪里</strong><small data-page-node-id="icwOKU4f95TwD2WcyO6xWD"><!--pnid:cJaTKSe9mUg8KILRho6JjQ-->点击翻开</small></div><div data-page-node-id="EtVEvOt9m0QpnfnJhzLxpx" class="b"><div data-page-node-id="PYKsyqZssnarVt4ogC7FhJ" class="big"><!--pnid:IEJRVMP6GBGZtZF4PMr4V6-->90%+</div><p data-page-node-id="0jJBIWUxOys3fj2tX9IfzV"><!--pnid:817UvF1iKMejxMxohqERNa-->分布在中西部省份：中部 51.33%（463 万）、西部 39.02%（352 万）、东部 9.65%（87 万）。江西、四川、贵州、安徽、河南、湖南、湖北 7 省每省均超 70 万人，合计占 67.7%。</p></div></div></div>
+      <div data-page-node-id="oxGoEw3vbHCOpAmaHGKkc1" class="flip" data-f="3"><div data-page-node-id="h3ABJ17N8oT11yUIbDYgjA" class="inner"><div data-page-node-id="oVZ1RXPGdkKESCXK326EEg" class="f"><div data-page-node-id="MfGjwVYW8flTaSPUah7fam" class="n"><!--pnid:WIRElt79f5ssMshmggqCzH-->04</div><strong data-page-node-id="jwYpgYo3ZtU5EzkSmgu8EA"><!--pnid:zgFsLnGt5uwxEjOKJX9Ml6-->另一副尺子下的分布</strong><small data-page-node-id="VnPfFtfkIpKp3GVhq8D0fl"><!--pnid:ELXkpxhamOHksXyXmohJj8-->点击翻开</small></div><div data-page-node-id="WGEqs0DYeYfSGomUXQ8w0D" class="b"><div data-page-node-id="wAwfNK3nKytv4yk5b7WwlE" class="big"><!--pnid:uj3sc23A278lfA1cZzC1Ez-->61.5%</div><p data-page-node-id="UjTAqsY6jEMYGqMSGcLLjh"><!--pnid:3uFeW4MeDtAEtB5RfxUGyp-->按七普口径，2020 年农村留守儿童超 200 万人的省份有 8 个，合计 2570 万人；河南规模最大，超 600 万人。农村留守儿童占全部农村儿童 37.9%，占全部留守儿童 62.4%。</p></div></div></div>
+    </div>
+    <p data-page-node-id="GKqkdwALY79oBeCFcqN887" class="note"><!--pnid:PRPgjvWpiXOQ8PHZdTSqYg-->四张卡分别取自民政部 2016 年摸排通报与《2020 年中国儿童人口状况》报告。<span data-page-node-id="bjFU7uiWo7nB7HP6vWekti" class="src" style="margin-left:6px"><!--pnid:PxFjNIdul0E7S7E04gYNV2-->民政部 · 摸底排查通报</span><span data-page-node-id="H5UzfLUZBnfjrCkCC6JpmT" class="src"><!--pnid:LcbJQob7XcKPKR6Lgeqgcy-->中国政府网 · 2016-11-10</span><span data-page-node-id="G6TNbn9V7BA4CjkVe6SpwQ" class="src"><!--pnid:bznb0wLjLHMWzdIlnyF5R1-->国家统计局 · 报告 PDF 第 11 页</span></p>
+    <figure data-page-node-id="ZENsC2g5NyPZk5TDJHrr19" style="margin:22px 0 0">
+      <img data-page-node-id="Bawm09N58ZODJFSjNcTSVg" alt="《2020年中国儿童人口状况：事实与数据》第11页，图表16a分省流动儿童人数、图表16b分省农村留守儿童人数" decoding="async" height="1100" loading="lazy" src="https://workbuddy-space-static.codebuddy.work/image/UedaMadMPaR7hDU2hYnqUq.jpg" width="800" style="border:1px solid var(--line); border-radius:16px">
+      <figcaption data-page-node-id="zdjxkOeu3pcCcOZuCv4Ylx" class="note"><!--pnid:Hxo8pEqNQti7dtX5RgyYne-->官方原图：报告第 11 页（图表 16a / 16b），来源：国家统计局、联合国儿童基金会、联合国人口基金。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!--pnid:psj5pXjJD7U5ODIcbPA5rm--><!-- ========== 5 政策关卡地图 ========== -->
+<section data-page-node-id="GmaNOvdyxQ8lDMbcJzzRB9" class="stage" id="s5">
+  <svg class="orn2 lg" viewBox="0 0 64 64" aria-hidden="true"><use href="#o-wheat"/></svg>
+  <div data-page-node-id="wrzSHcZJxu2zw0IxYmUzia" class="wrap reveal">
+    <div data-page-node-id="QAZVp2vhXvJAzZ8SbUNRTt" class="chip"><em data-page-node-id="nliRMLy0s1XomSZJECPia8"><!--pnid:lQH1A6vcZJJ5zRQWfvhE8o-->5</em><!--pnid:QtMoMkyPxx3tZLvZfiq4p5--> 第五关 · 十年政策地图</div>
+    <h2 data-page-node-id="yqkUV0a9dIpZUkm25f3j7V" class="serif"><!--pnid:VYkLMKe3bjrnCBt6JsPbsX-->从"家务事"到"国家事"</h2>
+    <p data-page-node-id="tpSrfRQDzt6L1K9deS4QNr" class="lead"><!--pnid:l6GzZiXsEAHeFjZ2Zpq1EI-->11 个节点，串起这十年的制度变化。点开任意一张档案卡，走完这关就能拿到"时间旅行者"徽章。所有条目均出自国务院、民政部等官方公开发布的文件与报道。</p>
+    <div data-page-node-id="yI837md1U25PoHmv7EMXCF" class="lampbar"><div data-page-node-id="pWAyXmtKx68g1zL8nrFrpl" class="track"><i data-page-node-id="hfhuqYevSFzVNhUnHz130i" id="mapprog"></i></div><span data-page-node-id="JjUfMpoT74Nv6axY3EOMx7" id="maptext" style="font-size:12px; color:var(--muted)"><!--pnid:QXTIFAcrKJsWduRlPSvmIZ-->已读 0 / 11</span></div>
+    <div data-page-node-id="gYmhVVPjK8X7XocOfIrdE6" class="map" id="map"></div>
+  </div>
+</section>
+
+<!--pnid:eaD8auQbCMDVdIQNWrS0s8--><!-- ========== 6 万家灯火 ========== -->
+<section data-page-node-id="55yQew6UxhruSkTpBvkez0" class="stage dark" id="s6">
+  <svg class="orn" viewBox="0 0 64 64" aria-hidden="true"><use href="#o-window"/></svg>
+  <div class="flies" aria-hidden="true"><i style="left:12%;top:22%;animation-delay:0.0s"></i><i style="left:78%;top:14%;animation-delay:1.6s"></i><i style="left:64%;top:58%;animation-delay:3.2s"></i><i style="left:30%;top:74%;animation-delay:4.6s"></i><i style="left:88%;top:42%;animation-delay:2.4s"></i><i style="left:46%;top:34%;animation-delay:5.4s"></i><i style="left:20%;top:52%;animation-delay:6.6s"></i></div>
+  <div data-page-node-id="kbyZRYgznTGLQM2HsN4qeg" class="bg"></div>
+  <div data-page-node-id="eW09EZiLFwPyBLqCCY9IJ4" class="wrap reveal">
+    <div data-page-node-id="nzwl084B1fsZZqJhobjN0w" class="chip"><em data-page-node-id="RmuNzQraLo3pAFVOSv1U2L"><!--pnid:YShsthof6iw27KlkAcbUZU-->6</em><!--pnid:K6xHEsWz6goh248aflMsTH--> 第六关 · 万家灯火</div>
+    <h2 data-page-node-id="I8hLNAIhDo9HfCkjRZZoHV" class="serif"><!--pnid:vg3cb1z9Ac2UOA5CLV9JOC-->制度落地的最后一公里，是有人真的走到家门口</h2>
+    <p data-page-node-id="d8wdZw3IygH7jCsRvsD93x" class="lead"><!--pnid:p0dzp802X2bS0uVUBIOmqV-->乡镇（街道）儿童督导员、村（居）儿童主任，负责定期走访、摸排建档、政策宣讲与关爱服务。点亮下面每一盏灯，看看这支队伍和它背后的投入。</p>
+    <div data-page-node-id="40fcfdorukCsOrxLhUzZvB" class="houses" id="houses"></div>
+    <div data-page-node-id="pojYIvdAYiCHVsEGSQ1nSq" class="lampbar"><div data-page-node-id="Kb0qfA22UTmYTSCzJyJqph" class="track"><i data-page-node-id="W3D99graoG0lk1uI5ZxjY4" id="lampfill"></i></div><button class="sfx on" id="sfx" type="button" aria-pressed="true" title="点亮灯时的音效">🔊 音效</button><button data-page-node-id="CsYMQy4lNgLWcaXv4kMxdV" class="btn warm" id="lamp-all"><!--pnid:eKa6zMqRIa5xfWByhf2wZC-->一次点亮全部 ✦</button></div>
+    <p data-page-node-id="DWpW2mgyDdTxxXwXsPf5CL" class="note" id="lamp-tip" style="color:#c9b6a7"><!--pnid:mtU59lLvRMTFcBZtKYvxyC-->点一盏灯——它会响一声，也会读出一个数字。可随时关掉右上角音效。</p>
+    <div data-page-node-id="1oSQExB1kxk3vfLOblnEF5" class="stats">
+      <div data-page-node-id="1rPwYzY15ABwlUuYBDL6Gj" class="stat"><div data-page-node-id="kMK37yURz8NSWLwwHraegK" class="n"><span data-page-node-id="DwH2Z08ZiD0Jn37X5MTgEf" data-count="4.2"><!--pnid:ruY62JSgU8KrGNKdRbQxDr-->4.2</span><small data-page-node-id="G7KftfaAvXd0g0rwevM3Lc"><!--pnid:WVn43KetHBFnyIZA9HGfoU-->万人</small></div><div data-page-node-id="LspEHMq0F8zF49gLDN6NON" class="t"><!--pnid:Fjv5S7UqYthAILjdEY3RVi-->儿童督导员（2024 年底）</div><div data-page-node-id="q2O3V9tWg8VDFcRvGRXCmH" class="s"><!--pnid:wptXacQzGkgBu75LnahJDp-->2024 年民政事业发展统计公报</div></div>
+      <div data-page-node-id="kKZeYvQDjAntYWmXAyzsFX" class="stat"><div data-page-node-id="T8ZxtmLv2hhjz4er9bAeOF" class="n"><span data-page-node-id="rs0pfvWdgagwu1W110q7R1" data-count="58.3"><!--pnid:3jHY4t0AiCJsbvDyvQW7Fy-->58.3</span><small data-page-node-id="rrTuTrF8EQtwrlOi2udpkj"><!--pnid:12yoILZHXb17TtFqy6GAGH-->万人</small></div><div data-page-node-id="zv3vCEocSqZXMO7N2Db7XV" class="t"><!--pnid:PBSAmxPfUQhg5bIqziqV41-->儿童主任（2024 年底）</div><div data-page-node-id="ZAax7yyVXquX5b5Js1Xdze" class="s"><!--pnid:uPD7Pe85fzkuctDIKW020E-->2024 年民政事业发展统计公报</div></div>
+      <div data-page-node-id="uRk2a4clEw8aE98Sj0eOGu" class="stat"><div data-page-node-id="FhQF5UgPtTn6PCZeiyxK2K" class="n"><span data-page-node-id="05a9OragjwXjvdBeD7YF7r" data-count="120.4"><!--pnid:QvPDI9WCOrAXG8X1s5nxKa-->120.4</span><small data-page-node-id="5veO6hKVvgrXktt7vRRSMu"><!--pnid:yhBPKXBojjWF8ebf48Ne71-->亿元</small></div><div data-page-node-id="jEAAgfIX2Jo9JxHYtjd8x1" class="t"><!--pnid:PUjcJLccIxg8oRLjPcSj61-->2024 年儿童福利资金支出</div><div data-page-node-id="c2V0yChR3hRnMGJuzM44pK" class="s"><!--pnid:NKcvVjhbWgbm842VGBtPC4-->其中事实无人抚养儿童保障 64.0 亿元</div></div>
+      <div data-page-node-id="jpnngs3HdG5tx5LPbfT59I" class="stat"><div data-page-node-id="4Qmfgf7tGs0XehwxW3XNtP" class="n"><span data-page-node-id="WlUN0QpbmIVhayFnWP8kTx" data-count="1076"><!--pnid:j0BKDDutKJKSaJ6IBSMRts-->1076</span><small data-page-node-id="5xEQtSAqBY3QPziE0pJ0IM"><!--pnid:Igi4TQe3csDt58CdSWpHmg-->个</small></div><div data-page-node-id="bRQfjFiG6R27lvPnEdlCUN" class="t"><!--pnid:ZltTNm817Fb3mBwTx9pdtg-->儿童福利和救助保护服务机构</div><div data-page-node-id="W9V5Z9w2cMEtMrQPxnYpCC" class="s"><!--pnid:20z4rct3CRGaz3VOXLf5uH-->床位 9.7 万张，2024 年底</div></div>
+    </div>
+    <p data-page-node-id="wG4ZLzfeRVRDpKsT8IZtFX" class="note"><!--pnid:17CAKi4988UxSWW2n7uMfi-->历史对照：2018 年明确儿童督导员 4.5 万余名、儿童主任 62 万余名并实行实名制管理；"十三五"末为督导员 5.6 万名、儿童主任 67.5 万名。不同年份的队伍规模为各地实名制动态管理结果，不宜简单作增减趋势解读。</p>
+    <h3 data-page-node-id="LIaUdzmCNGMqFgn8jTqz8y" style="margin-top:42px"><!--pnid:RAYDSSwTOkCxKm6KpFWjNm-->镜头里的十年</h3>
+    <p data-page-node-id="QgKSusNPavOKRX0XtXJtBl" class="note" style="margin:0 0 6px; color:#c9b6a7"><!--pnid:nsvi3CV8LqJimS8cztPbME-->左右滑动胶片，点击任意一张看大图与图注。全部图片来自新华社 / 新华网公开报道及官方报告图表。</p>
+    <div data-page-node-id="vURVRFqysi71Zt9cJTzTPR" class="film" id="film">
+      <button data-page-node-id="xTgk4U6tmxBh2ZFYBgSgrs" aria-label="放大查看：孩子们展示自己写的童诗"><img data-page-node-id="m97rf2Dre9Qtvw9oG0SMpc" alt="孩子们展示自己写的童诗（拼版照片）" data-cap="孩子们展示自己写的童诗（拼版照片）。新华社记者 万象 摄，2022 年 7 月" decoding="async" height="300" loading="lazy" src="https://workbuddy-space-static.codebuddy.work/image/Q5cDBoRiZVCYIgfzYa2VeV.jpg" width="400"></button>
+      <button data-page-node-id="3ntXbb3wZvR8JTaoTEbx3w" aria-label="放大查看：孩子与奶奶看父母合影"><img data-page-node-id="EaVzv0ooMGSrytx0g4MwUc" alt="留守儿童与奶奶一起看爸爸妈妈的合影" data-cap="江西省武宁县鲁溪镇梅颜村，留守儿童与奶奶一起看爸爸妈妈的合影照片。新华社记者 万象 摄，2022 年 7 月" decoding="async" height="300" loading="lazy" src="https://workbuddy-space-static.codebuddy.work/image/YMBHLwsQlptNdEPTAXg6Rl.jpg" width="400"></button>
+      <button data-page-node-id="9jcKkoP41EY9c6jivo6tyu" aria-label="放大查看：灯下做功课的孩子"><img data-page-node-id="x2UIxVPcbxtsdGoBfst449" alt="在灯下做功课的孩子" data-cap="在灯下做功课的孩子。新华社记者 万象 摄，江西武宁，2022 年 7 月" decoding="async" height="300" loading="lazy" src="https://workbuddy-space-static.codebuddy.work/image/UEJ08deI0s1Q1tqX4Fn34K.jpg" width="400"></button>
+      <button data-page-node-id="0ukMHYs4vG4lx1IEZVbAyG" aria-label="放大查看：志愿者与孩子读童诗"><img data-page-node-id="ZzCGJjgIh3eHTNEckER140" alt="志愿者与孩子们一起读童诗" data-cap="志愿者与孩子们一起读童诗。新华社记者 万象 摄，2022 年 7 月" decoding="async" height="300" loading="lazy" src="https://workbuddy-space-static.codebuddy.work/image/smFHqyPJuHXwVEmv2ZQiRI.jpg" width="400"></button>
+      <button data-page-node-id="7ld93CZku0rvzLqJZptRVx" aria-label="放大查看：孩子在图书室读书"><img data-page-node-id="duumULA6XQK9rTR7QqDir5" alt="孩子在图书室读书" data-cap="孩子在图书室读书。新华社记者 万象 摄，2022 年 7 月" decoding="async" height="300" loading="lazy" src="https://workbuddy-space-static.codebuddy.work/image/U9MApcXQbONGPGCGGj6P4b.jpg" width="400"></button>
+      <button data-page-node-id="EQeoC0ArsJV0sanP1soD6c" aria-label="放大查看：阳光驿站里的孩子们"><img data-page-node-id="g2dIQjFpr9VzGnrKhKzv3r" alt="阳光驿站内参加活动的孩子们" data-cap="江西吉安泰和县螺溪镇西岗村阳光驿站内，孩子们参加活动。新华网 李科燊 摄，2024 年" decoding="async" height="300" loading="lazy" src="https://workbuddy-space-static.codebuddy.work/image/fitdClep9JDWJLRXNqfbxy.jpg" width="400"></button>
+      <button data-page-node-id="t3YtN3NlfjDPpCjNqDtb1S" aria-label="放大查看：阳光驿站里听故事"><img data-page-node-id="CWXEIFrE2IvTZbGgI5V8br" alt="阳光驿站内聆听志愿者讲故事的孩子们" data-cap="阳光驿站内，孩子们聚精会神地聆听志愿者讲故事。新华网 李科燊 摄，2024 年" decoding="async" height="300" loading="lazy" src="https://workbuddy-space-static.codebuddy.work/image/z9LUxtr6NmChkoA94eLjoA.jpg" width="400"></button>
+      <button data-page-node-id="NkamTe6lUqKZgUlRkHatjA" aria-label="放大查看：阳光驿站里画画"><img data-page-node-id="4dVJk7Jej8NxaflHDfEZr7" alt="阳光驿站内画画的孩子们" data-cap="阳光驿站内画画的孩子们。新华网 李科燊 摄，2024 年" decoding="async" height="300" loading="lazy" src="https://workbuddy-space-static.codebuddy.work/image/FTN8rEB3PcB6BWJaLkq4RK.jpg" width="400"></button>
+      <button data-page-node-id="Ch1OYZHvb4HCAapnTPtun7" aria-label="放大查看：阳光驿站活动展示"><img data-page-node-id="d8npPL2rp2nIqGJqIcy6iZ" alt="阳光驿站活动展示" data-cap="阳光驿站里孩子们的活动展示。新华网 李科燊 摄，2024 年" decoding="async" height="300" loading="lazy" src="https://workbuddy-space-static.codebuddy.work/image/Yg0gzKf3jT6DRpE3kgaY0v.jpg" width="400"></button>
+      <button data-page-node-id="S9PEw1F15CobV2mQSFsmVG" aria-label="放大查看：志愿者培训"><img data-page-node-id="HWI3cQWr9MMrtF9Jsk7V8Z" alt="阳光驿站志愿者培训" data-cap="阳光驿站志愿者培训现场。新华网 李科燊 摄，2024 年" decoding="async" height="300" loading="lazy" src="https://workbuddy-space-static.codebuddy.work/image/CgCn4KAXmIiP12gfFnSn0p.jpg" width="400"></button>
+      <button data-page-node-id="woZ6gJE45ODqypgJVPJRmZ" aria-label="放大查看：官方报告图表13"><img data-page-node-id="PlFX3mrmj6EO5cz40ZiJTN" alt="《2020年中国儿童人口状况：事实与数据》第9页图表13" data-cap="官方原图：《2020 年中国儿童人口状况：事实与数据》第 9 页，图表 13「流动儿童及留守儿童人数及构成，2000 年、2010 年和 2020 年」。国家统计局 / UNICEF / UNFPA" decoding="async" height="1100" loading="lazy" src="https://workbuddy-space-static.codebuddy.work/image/p2ohbs2ffwVx5Yeftr8Erq.jpg" width="800"></button>
+    </div>
+    <div data-page-node-id="Ab2bi33D3ancQA0Q6Q6OTv" style="margin-top:8px"><span data-page-node-id="puIJTneUO74jHhnXiwZFKq" class="src"><!--pnid:6PwP0FcpPfbtxve9HhvI5L-->新华社《心中流淌的歌——山区留守儿童的千首童诗》2022-07-20</span><span data-page-node-id="3m0wXdX7nJhXG9C0dKXA5T" class="src"><!--pnid:HBTuL83v5I0NkZfP3XaSfC-->新华网《阳光驿站：点亮童年 伴爱生长》2024-11-01</span><span data-page-node-id="KgKpdsmlsPfgXSIxLpDuG2" class="src"><!--pnid:4VLbOdgHprCG1o6fDhw8sx-->国家统计局 / UNICEF 报告图表 13</span></div>
+  </div>
+</section>
+
+<!-- ========== 过渡屏：放学路上 ========== -->
+<section class="breath" id="breath" aria-label="过渡：放学路上">
+  <img alt="老师牵着两个学生走在放学回家的路上，身后是扛着稻穗的家长" decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VlzBbqvRGofNyfxJWAVcbt5mnUe">
+  <div class="btxt">
+    <p class="bl">灯亮了，回家的路还得有人陪着走。</p>
+    <p class="bs">接下来是 <b>12 通电话</b>——365 天里，一个孩子和爸爸妈妈真正说过的话。</p>
+    <span class="bsrc">放学路上，老师牵着学生回家。新华社记者 杨文斌 摄，贵州从江，2024 年 9 月</span>
+  </div>
+</section>
+
+<div data-page-node-id="AHefWvniRxS6Qd402K9ijG" aria-label="图片查看" id="lightbox" role="dialog">
+  <button data-page-node-id="fhO1VmgXXYUmHl2LIDMYty" aria-label="关闭" class="close"><!--pnid:889FctzjkYwJI5R5cQSIP2-->×</button>
+  <img data-page-node-id="YTo3aDdar7sZHPHjTgJM0R" alt decoding="async" height="300" id="lb-img" loading="lazy" src width="400">
+  <p data-page-node-id="fGsz3X6w6mtTQALYAQI0MV" id="lb-cap"></p>
+</div>
+
+<!--pnid:1RbS24qGyEmWER0mbV2Qpa--><!-- ========== 特别篇：365 天通话 ========== -->
+<section data-page-node-id="3aGNCCGO1bLaNcwdyoviQ1" class="stage dark" id="calls">
+  <div class="flies" aria-hidden="true"><i style="left:12%;top:22%;animation-delay:0.0s"></i><i style="left:78%;top:14%;animation-delay:1.6s"></i><i style="left:64%;top:58%;animation-delay:3.2s"></i><i style="left:30%;top:74%;animation-delay:4.6s"></i><i style="left:88%;top:42%;animation-delay:2.4s"></i><i style="left:46%;top:34%;animation-delay:5.4s"></i></div>
+  <div aria-hidden="true" class="phv"><img alt="" decoding="async" loading="lazy" src="https://workbuddy-space-static.codebuddy.work/image/z9LUxtr6NmChkoA94eLjoA.jpg"></div>
+  <div data-page-node-id="JAY9JiPvgs69xcCoVfvkRj" class="wrap reveal">
+    <div data-page-node-id="CPZzNggYVBgcMYC4tb6WFk" class="chip"><em data-page-node-id="AicgYfqnYYkTq7SE1EzCKV"><!--pnid:792FVPjddCe4xE2VpM34Gm-->✦</em><!--pnid:49P3qp33NdSX9YPsCv4ZLz--> 特别篇 · 把一年摊开来看</div>
+    <div data-page-node-id="OrJ4uG9HzdZZSmD29nDq06" class="cl-kick"><!--pnid:m6FY1XsrMioS23gHDs1dsj-->365 天 · 一格一天</div>
+    <div data-page-node-id="60GzIeAwX2F8ytMOEQTIUg" class="cl-title"><!--pnid:gKGDwwAIsMbZkuXDzXyuxE-->365 天里，只有 12 天有记录</div>
+    <p data-page-node-id="CmWBEsgdh8N9KeiSCIse9W" class="cl-sub"><!--pnid:MEmYWUYlzp6x7RZofbIKCw-->这是一年的日历，一格一天。亮起来的，是他和妈妈通过电话的日子。<b data-page-node-id="T26H5K7J1BKNjyGYkGE5Te" style="color:var(--glow)"><!--pnid:pPouQqh9s0uWeAlRyW2UIf-->点亮的格子会响</b><!--pnid:do3OrEED3XXwcHmRBA4nHP-->，还能听到那一通电话里说了什么；点空白处，会告诉你那一天什么都没有。</p>
+
+    <div data-page-node-id="q4Q8o8qP7YE14Sn3gWDIpJ" aria-label="365 天日历，12 天有通话记录，点击任意一格查看" class="year" id="year"></div>
+    <div data-page-node-id="346q7qf6lk6cJqaqmgStbS" class="months"><span data-page-node-id="uiOtDAav23fAtzrdFLrW2S"><!--pnid:9Ib2YQlls2oLmslL0FLxxc-->1 月 · 第 1 天</span><span data-page-node-id="uDfq85PDyIoUX9VbGIlO2u"><!--pnid:GPJy3QoMu5VsVk8GGAySPG-->第 365 天 · 12 月</span></div>
+    <p class="cl-sub" style="font-size:11.5px;color:#b9a394;margin:10px 0 0">每段通话都配逐句字幕，可全程静音阅读；录音为演绎的示意素材，不是真实儿童的通话。</p>
+
+    <div data-page-node-id="ltKExLydpRSbf51hAuREjR" class="rec">
+      <span data-page-node-id="3YgcdR8IJYuCU3p8CIWmZ9" class="rh" id="recHead"><!--pnid:NOhTZiSe2E3zdSkDnOnlBG-->点任意一格</span>
+      <div data-page-node-id="fFgZmsHVDCTTheVYjgZfF1" class="voice" id="voice">
+        <button data-page-node-id="OP8b9ZwFiDBqm6Z53K6o8P" aria-label="播放或暂停通话录音" class="vbtn" id="vbtn"><svg data-page-node-id="n5stmowikeSEvMrFnVs3r0" class="pico1" viewBox="0 0 24 24"><path data-page-node-id="lGyXEDtVcIB0cFWPvde4U7" d="M8 5v14l11-7z"/></svg><svg data-page-node-id="7fX68o15e4vfwWo8O5Uo8S" class="pico2" viewBox="0 0 24 24"><path data-page-node-id="MEW50C9Joq7rRPzV7QUlyo" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+        <div data-page-node-id="Ru731nwY0ix2XZHaBcaxbb" class="wave" id="wave"></div>
+        <span data-page-node-id="iU6ZthxIzkOIP5TU9cyuv4" class="vtime" id="vtime"><!--pnid:MApa2FxedYpzRhGKPLBA0F-->0:00</span>
+      </div>
+      <div data-page-node-id="Y0XPSfDlPgcmO15zqIeHiP" class="vsub" id="vsub"></div>
+      <p data-page-node-id="ZeDnzxvv8W0phLJDtP4SsQ" class="empty" id="recBody"><!--pnid:BgYvSfzxkEwp6BSX8BzSRA-->亮起来的 12 格，是他和妈妈通电话的那 12 天。点一格，听一段。</p>
+    </div>
+
+    <div data-page-node-id="xR79qvmdCGSqrEiZcZZPft" class="tally">
+      <div data-page-node-id="2cwOPwEfTUmTNattvb0UKy"><span data-page-node-id="Zgbc4rlyOZxgDZbJlAWNES"><!--pnid:ebFa8iko2D6aF72PgJXfUP-->全年通话</span><b data-page-node-id="y4ECTelGEMZZeklMmIFFOV" id="tCalls"><!--pnid:7TLR6Yr2IqSp1CbOuWStyM-->0<small data-page-node-id="2eDUBI6vcYpoIYO8SliYzs"><!--pnid:OVpg4y5g4I2eX7j6NSblAI-->次</small></b></div>
+      <div data-page-node-id="bstwcmwzREtoW8gcVNvjhc"><span data-page-node-id="xz26jXXLItrbYQHE1bCMyz"><!--pnid:keAEJo0N6FNUi3bPbFxBPL-->累计时长</span><b data-page-node-id="s8GtfHsxyqfGlYgVXIyEcn" id="tMins"><!--pnid:1wFMVZIRKirmZPiyQzciGe-->0<small data-page-node-id="XeD8wM9mjXZzoBJSxGZCaF"><!--pnid:mJQ5stK5LCCKl649xGdeYh-->分钟</small></b></div>
+      <div data-page-node-id="KZlSfh8GMkgF0SpNLtMiCt"><span data-page-node-id="aBoC6VMgkfz6IyZSDm4E00"><!--pnid:IrqHy2TDpS3OdY3TzxwvOb-->平均时长</span><b data-page-node-id="lXY4yiKt78GYSys1lcrFbp" id="tAvg"><!--pnid:kiFDExK6QJbd0FSVRp2eFv-->0<small data-page-node-id="jhqgx3wg90mUEBInxjiwca"><!--pnid:ZuE6L2FlbSjJQH3RhM6uZc-->分</small></b></div>
+    </div>
+
+    <div data-page-node-id="S534S13AcY03QwgVDFGarI" class="disclaim"><b data-page-node-id="MFz16mCK0n9pmLvx6yXeRW"><!--pnid:x0IlTNnMVml0U9IjgqcSQr-->注意：这一关与前面的官方数据性质不同，请勿混用。</b><br data-page-node-id="Fw4wiQDeqK6oXMUdhS7C0V"><!--pnid:U6fZR48mtR55g5s1a97too-->「365 天 / 12 次通话」、6 段录音与逐句对话，是为帮助感知而做的<b data-page-node-id="CwRJOruSEPhInu9V3JGqku"><!--pnid:WoyHWdwR1G14oz8Q61M20Q-->叙事化示意</b><!--pnid:BXx0SSXWz6QsUNEvdQwGQl-->，不是官方统计，也不代表任何真实儿童的通话记录。<details class="fold"><summary>素材性质与调研口径</summary><div class="foldbody">这类"联系稀疏"的处境，在多项第三方调研中被反复提到：通话频率低、单次时长短、话题多集中在温饱与学习成绩、孩子觉得父母难以理解自己的烦恼（可参见《中国留守儿童心灵状况白皮书》等公开调研）——<b>各组调研的样本、年份与问卷口径并不一致，本页只作定性描述，不引用具体百分比</b><!--pnid:DLGxRtIoZH3plr5YMoZrvJ-->。本页其余关卡的数字均来自国务院、民政部、国家统计局等官方公开发布，口径以文末来源清单为准。</div></details></div>
+    <button data-page-node-id="NiLp5Nabt05ytytclEymxZ" class="btn warm cl-next" id="btnToJudge"><!--pnid:y4tBfTJa0k4RuVj24Kcu1q-->继续下一关 →</button>
+  </div>
+
+  <!--pnid:0EDg2P3MV2reDLeBHmbsu7--><!-- 音频源为静态标签，脚本只负责播放控制 -->
+  <audio data-page-node-id="DL1lPyKK0Pu4JoPRdWE1A0" id="au0" preload="none" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TN5rbVdBGoWugxx6JXFcH21lnuf"></audio>
+  <audio data-page-node-id="tNpe1UcY2sbGgmXnSM96Jz" id="au1" preload="none" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Vli8b9JA8o1hNjxZNZzc3R0xnee"></audio>
+  <audio data-page-node-id="VcpPreKpwXgHNPFjSY9DQK" id="au2" preload="none" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PpNyb9qQko7KBQxHLijcp2e9npb"></audio>
+  <audio data-page-node-id="DYvgmfNLnjaf9rVSh4Dttz" id="au3" preload="none" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Lrj6bhVRrodG2bxIMptcy1iFn5b"></audio>
+  <audio data-page-node-id="R4NIcBt0jr7UOgCaSVtO26" id="au4" preload="none" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GEY3b2uESo1CNLx4n1Mc2bWanoc"></audio>
+  <audio data-page-node-id="E5WQ4K7oVYMNPzQZ9MZ3TE" id="au5" preload="none" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ke5LbOHxbojhppxkNx5cqsUOnFG"></audio>
+  <audio data-page-node-id="QFO4wxbFdN6K80Fm4jFhnx" id="aubgm" loop preload="auto" data-alt="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YO2Lbtd5eo9f5qxpiyqcXpFPnkd" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RYoIbqKyqoNbBvxcd3XcpWoxnWc"></audio>
+</section>
+
+<!--pnid:BaRdJoZaLaQzgjCDtudfrC--><!-- ========== 7 真假判官 ========== -->
+<section data-page-node-id="V05PLxBT60Au7PMRyLvH2G" class="stage" id="s7">
+  <svg class="orn2 lg" viewBox="0 0 64 64" aria-hidden="true"><use href="#o-plane"/></svg>
+  <div data-page-node-id="F61Q5Td0W9qbOMlQDYzG8j" class="wrap reveal">
+    <div data-page-node-id="KSl2OBeLtoQwaWgHTEwnN7" class="chip"><em data-page-node-id="stelzuMu8WiSA0zwyDWxBf"><!--pnid:6H49qGo5DpoLqTO3lXIBcR-->7</em><!--pnid:wkDcNwJ8KxKbuTpfEs8O85--> 第七关 · 真假判官</div>
+    <h2 data-page-node-id="89OfKqPlYcZ4ccYzo2AA8u" class="serif"><!--pnid:8r5WvxWQdh5PKY7s54aN0s-->这四句话，你敢判吗</h2>
+    <p class="eyeline">每句话背后，都藏着一把尺子</p>
+    <p data-page-node-id="UBYBPU4nsxNt1KcRgcEqHE" class="lead"><!--pnid:kKatxVtzC0kZDtluUcagdJ-->做数据新闻，比"找到数字"更重要的是"不误用数字"。读出下面这些常见说法，先选真或假，再看官方资料怎么说。</p>
+    <div data-page-node-id="KO2AlKINL3fFodvZIybN1O" class="judge" id="judge">
+      <div data-page-node-id="AfQGKIeyuwvP8nk9BHPUNT" class="card jcard" data-j="0"><div data-page-node-id="7pJimh7noikR2p4jTsgDAe" class="say tape"><!--pnid:aPzZjR91PE0TuigbGV97kJ-->"2016 年是 902 万，2020 年是 4177 万，留守儿童四年涨了四倍多。"</div><div data-page-node-id="QgW5Q8JJFGowcoHSgaVmxM" class="jbtns"><button data-page-node-id="9YMkgNY6W5qykja22BjXVr" data-p="1"><!--pnid:kcDOtnyNwUwk1N5h4fRZAU-->真</button><button data-page-node-id="Xf63l1Hros7QYylCEZCvW7" data-p="0"><!--pnid:bbRanxFjsIKT2drrpRcRzb-->假</button></div><div data-page-node-id="3vZqu2Qm7OZQvMjEtJ0kCT" class="jans"><b data-page-node-id="8V3kJkwzwEasx1d6DXZ8SD"><!--pnid:jDKSSt7Bv6kArYty3bc3Lb-->判定：假。</b><!--pnid:oTXyeLE2GqTWpTOPm6OvYe-->二者定义、年龄、城乡范围、获取方式都不同，不构成时间序列。官方报告注释已明确指出，同一年（2020）民政部按国发〔2016〕13 号口径发布的数字为 643.6 万（约 644 万），而普查口径为 4177 万；902 万与 4177 万之间相差的也不只是四年，是两把尺子。</div></div>
+      <div data-page-node-id="RMWGzxMlzunchWckSxo3rb" class="card jcard" data-j="1"><div data-page-node-id="Ax0sx1IVRB469rgQABOZeL" class="say"><!--pnid:SlsrSmOZGe1zfrAAExX99B-->"现在留守儿童只剩几百万了。"</div><div data-page-node-id="OwnOQwsphQnI89kK2TSuaR" class="jbtns"><button data-page-node-id="o5p7dWrjGmF74olWYbeZ6Z" data-p="1"><!--pnid:fOMYlzbGnWe8YfLgtOUhuY-->真</button><button data-page-node-id="ArxfwgR4TxVDIWGuRND1zX" data-p="0"><!--pnid:dzJ6cj1K3nQwNb0Cu7I9Cb-->假</button></div><div data-page-node-id="rAFpyoFszXuuNSO1IvVBGc" class="jans"><b data-page-node-id="d8B0EFc5A24DGThUfSKSC2"><!--pnid:e5DlASisbKFLE42VblC1ss-->判定：假。</b><!--pnid:yk1KuQJS5HU3hhK9QEX9a5-->民政登记口径衡量的是"需要纳入有效监护的农村留守儿童"，不是全部受人口流动影响的儿童。2020 年普查口径下，留守儿童 6693 万人，其中城镇留守儿童 2516 万人，且城镇留守正日益受到关注。</div></div>
+      <div data-page-node-id="KoEX628VofvpKuGINPjl2z" class="card jcard" data-j="2"><div data-page-node-id="5SFAhWntg9EsCGMsUqVZPr" class="say"><!--pnid:jyPq8t4GDc2lEne8KBFGi3-->"给出一个 2025 / 2026 年的最新全国数字。"</div><div data-page-node-id="slztc9WvBa5GDVKde2HMOL" class="jbtns"><button data-page-node-id="8c2VvU7sQREtlmL5FMIccK" data-p="1"><!--pnid:oHButX6a7DskpMcsGqSEpI-->真</button><button data-page-node-id="YQ4uQy3zFQI4cNYVFYTUNc" data-p="0"><!--pnid:eB1H20ZLC7iXBdwcZZNtMe-->假</button></div><div data-page-node-id="PdY3l0mk3kwATmm0jiNic1" class="jans"><b data-page-node-id="uMDulBsUxK65cseICsUZ0S"><!--pnid:ol5Dhvl7YjyS3iLW4rkoDi-->判定：假（做不到）。</b><!--pnid:ceJDvzldzEb36wuuS2l6d5-->民政部 2025 年 1 月 9 日答复公众咨询明确："留守儿童指标未纳入现行民政事业统计调查制度"。本页不使用未经官方发布的推算值；最近一次全国性普查口径数据为 2020 年（2023 年发布）。</div></div>
+      <div data-page-node-id="pLWNeND3YZx7qOBe8HFcv4" class="card jcard" data-j="3"><div data-page-node-id="EqgTx87pPoo8MCBVWtBrft" class="say"><!--pnid:CREnjXsdvWyIh6raiLI74N-->"2013 年还有 6102 万，2016 年只剩 902 万，三年就减少了五千多万。"</div><div data-page-node-id="bqYrBft8Z7aVKOQ5up6jV0" class="jbtns"><button data-page-node-id="WewAJ9UJMfWeN71rtEs1o5" data-p="1"><!--pnid:plwTQ6eaSokFHuR5TI0zaM-->真</button><button data-page-node-id="2bhA6dKZedbr3hEnrZFAh9" data-p="0"><!--pnid:XOjZvWz66XPXkqjfbFMy4K-->假</button></div><div data-page-node-id="7fLRKCdqRgsDdXXqmNc8UO" class="jans"><b data-page-node-id="H73oSgA2CAtGzRO5ayyXKB"><!--pnid:qyZI3F9u2cYxA7b9wSCCew-->判定：假。</b><!--pnid:bLgDYrPjoCeZoKC6TRghr0-->6102.55 万是 2010 年第六次全国人口普查数据推算、2013 年 5 月由全国妇联《我国农村留守儿童、城乡流动儿童状况研究报告》按"父母一方外出务工、不满 18 周岁"的旧口径发布的结果，对应的是 2010 年，不是 2013 年的现状。民政部解释，与 2016 年摸排的 902 万之间的差额主要源于定义不同，以及新型城镇化、扶贫攻坚、户籍制度改革、随迁子女就地入学、返乡创业等政策带来的实际减少，不能直接相减。</div></div>
+    </div>
+    <div data-page-node-id="KlFLI4RhruaCbDGjRno8xQ" class="callout" style="margin-top:24px"><b data-page-node-id="38YZU4wN9OoZJ1E3mWEy5A"><!--pnid:u6AzFUlY7WR2bQKABGfRno-->本页数据的时间边界：</b><!--pnid:lo0im9IyJqG2HEhUlCo7oP-->政策与制度进展更新至 2026 年（三年行动的巩固提升阶段为 2026 年 1 月至 10 月底）；全国性数量数据以官方公开发布的最新一次为准。数据整理时间：2026 年 12 月。</div>
+  </div>
+</section>
+
+<!--pnid:t9awJ5U0juUL8EknruMng9--><!-- ========== 8 终极闯关 ========== -->
+<section data-page-node-id="QoR7bMyh74Oj8bWfBao4Kh" class="stage" id="s8">
+  <svg class="orn2" viewBox="0 0 64 64" aria-hidden="true"><use href="#o-window"/></svg>
+  <div data-page-node-id="jPkqssVgt9dsIsoQhxBn90" class="wrap reveal">
+    <div data-page-node-id="A93BikkydiN34THpzeTkJQ" class="chip"><em data-page-node-id="N4W1gVhtPO5Fxni3Umbph2"><!--pnid:TdxiSAa7tVyhYBClvpVsx6-->8</em><!--pnid:hSjnf3TnA0IEUTmGfsxK1V--> 最终关 · 口径感大考验</div>
+    <h2 data-page-node-id="SGdgQYMNx4XEvt3gDeTLQB" class="serif"><!--pnid:6AtW5QZPVRaQE441kS3cS7-->五道题，兑换最后一枚徽章</h2>
+    <p class="eyeline">五道题，考的只有一件事：先问尺子</p>
+    <p data-page-node-id="lANdxxFe2543oJzmCvUFXT" class="lead"><!--pnid:vwfO6EScrySNVtahjdHVkt-->走到这里，你已经能看懂两套尺子了。连续答对会有连击加成，最后按正确率给出评级。</p>
+    <div data-page-node-id="sGlZm8c1omn53zZvoiBF82" class="boss">
+      <div data-page-node-id="gRYVBQEtkXIsLQJJI0CU0Z" class="boss-top"><span data-page-node-id="R0Ufh4BGjwUlHcHSGQ3i0Q" id="qindex"><!--pnid:rrHmG1YyLnNY0JHp86Si6H-->第 1 / 5 题</span><span data-page-node-id="uyEcpPok4te2ILpHA3OcOV" class="combo" id="combo"><!--pnid:gtZfovpApvSozWGsqCK7iQ-->连击 0</span><span data-page-node-id="ff87dddJ3NqUHM7v0yeODT" id="qscore"><!--pnid:9OX6N1ahLOg9u12pl4AIxC-->得分 0</span></div>
+      <div data-page-node-id="qifdkpg7EZlk4tp8tUbmSE" id="qplay">
+        <div data-page-node-id="P6IrKH3ZazqfC9AXCQUtX7" class="qq" id="qq"><!--pnid:pDm1tn1fQgJ41qD1jxYX14-->2016 年民政部公布的 902 万农村留守儿童，采用的年龄界限是？</div>
+        <div data-page-node-id="sxrWi5UhdSxImkqCmI6vWD" class="opts" id="opts"></div>
+        <div data-page-node-id="aw3YapBPwtKmjQxKog2FFy" class="fb" id="fb"></div>
+        <div data-page-node-id="wNJLn2T9TNdnyiGLyZc3Fb" class="foot"><span data-page-node-id="yXDRuuVrVRnrhhuTb9uJuD" id="qhint" style="font-size:12px; color:var(--muted)"><!--pnid:M2st73WDTclHZpPUvvphla-->选一个答案，立刻出解析</span><button data-page-node-id="oIPPa5EDHmFsdklJJsZEJQ" class="btn" id="qnext"><!--pnid:9zSfqgICvg8dws9QNar8VL-->下一题 →</button></div>
+      </div>
+      <div data-page-node-id="5GAgsOUKnlz70rwhqs8NF8" class="result" id="qresult">
+        <div data-page-node-id="Lzq6DSbJrL2QZfRJDhI1Pv" class="grade" id="grade"><!--pnid:XHG7KS0GQLXM2mMcJd7vh7-->S</div>
+        <h3 data-page-node-id="vna8LUFzexuTVRX1dIJxrj" id="gtitle"><!--pnid:rhTAA2VRrikxksrAAA0TXb-->数据辨读者</h3>
+        <p data-page-node-id="6geSQQBraJRKxzuxrSPJ8F" id="gdesc"></p>
+        <button data-page-node-id="c2F78JqlDutlGttcdI0qTb" class="btn warm" id="qagain"><!--pnid:fxsqI0QeeQfoxaG8LXMJzI-->再来一次 ↻</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--pnid:axJOF5Ah80SiCYZL77VbDO--><!-- ========== 结算 / 来源 ========== -->
+<section data-page-node-id="zjPMXwW8NUpilzseJpW9A3" class="stage dark" id="end">
+  <svg class="orn" viewBox="0 0 64 64" aria-hidden="true"><use href="#o-window"/></svg><div class="flies" aria-hidden="true"><i style="left:12%;top:22%;animation-delay:0.0s"></i><i style="left:78%;top:14%;animation-delay:1.6s"></i><i style="left:64%;top:58%;animation-delay:3.2s"></i><i style="left:30%;top:74%;animation-delay:4.6s"></i><i style="left:88%;top:42%;animation-delay:2.4s"></i></div>
+  <div class="ph"><img alt="" decoding="async" fetchpriority="high" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UgDzbQwEloi2OjxJQHkcX5BtnOh"></div><div class="phcap">下课了，孩子们抱着课本走出教室。新华社记者 杨文斌 摄，2024 年 9 月</div>
+  <div data-page-node-id="AGfuIomhy4VKBesZWMLrHG" class="wrap reveal">
+    <div data-page-node-id="h25LmXrKJf8Ede0PUk19A3" class="chip"><em data-page-node-id="LSfZlA1oG3amPCfSvEYzHU"><!--pnid:wFR28zXhB3bQkS8Pokfi4t-->✦</em><!--pnid:ShH4DodlykdQDC37oinAKf--> 旅程结算</div>
+    <h2 data-page-node-id="1NbQNfI0vZkMvIw3GARH7P" class="serif"><!--pnid:Rhu2QP5PxeXUqagEA2rPBA-->你带走了什么</h2>
+    <p data-page-node-id="CfW5kZp9xefEawZ6i141gF" class="lead"><!--pnid:N13PuC5ZlOJJlddqsHHL67-->数字会更新，口径会变，但"先问清楚这把尺子量的是什么"这个习惯，可以一直带着。下面是你在这趟旅程里解锁的徽章。</p>
+    <div data-page-node-id="wiFuZO21VRgPQdmRz2pxpA" class="badges" id="badges">
+      <div data-page-node-id="xc4PmN1eh4ONrbVnOxsxgN" class="bg-item" data-b="curious"><div data-page-node-id="uBNxjHwewXhakZaAhqOEoK" class="disc"><!--pnid:vWHjdyZ3m0YqruvR4PsLzv-->?</div><div data-page-node-id="mOEv280XaNCbbvHuh1q1mY" class="bt"><!--pnid:ZdQF61eVU6ytycdtS2shcJ-->好奇徽章</div><div data-page-node-id="T8RQ5yWLw6TOZFiBm4rvlz" class="bd"><!--pnid:DsZgAz6hYX4idM6KKmueAF-->开场猜了一次数字</div></div>
+      <div data-page-node-id="dMCGeF2tEQ2Uj6sZECnlAs" class="bg-item" data-b="empathy"><div data-page-node-id="bRuZhuEJnqrDtCkNLOYKAR" class="disc"><!--pnid:Rjg8UARN50qAqSsQmf8bxr-->灯</div><div data-page-node-id="u5cI7slhzDz2BF3JKA3GmI" class="bt"><!--pnid:VadjkX8TZ1eiJwXpingXkU-->共情徽章</div><div data-page-node-id="4amCSsu2ceKdPwnrudMFUI" class="bd"><!--pnid:6wWoICEhRdCnTJTVyGcIE7-->点亮一间教室</div></div>
+      <div data-page-node-id="7pvReeb0gZcRWZ7l024bFz" class="bg-item" data-b="lens"><div data-page-node-id="Hb4uU1er9uOYiUdPJDERSn" class="disc"><!--pnid:HOpPovozP1HR9tkVMa5OrK-->镜</div><div data-page-node-id="eiYxsdqSNA8uhySZJX0bj1" class="bt"><!--pnid:NJMLr9HD4lnyXUHB66fEOr-->口径侦探</div><div data-page-node-id="lwDxocFLDda7anhcfr9Qcm" class="bd"><!--pnid:rIL668L7l9M3JcoSH6kiUe-->两副眼镜都戴过</div></div>
+      <div data-page-node-id="MkSWQEcs5ghfecFNHEeA9b" class="bg-item" data-b="archive"><div data-page-node-id="ZExsU96TVujrvYcdERhw5B" class="disc"><!--pnid:8Yem8Vp0BoijCk2l9Q5E0n-->档</div><div data-page-node-id="umvk8M1FK38HI7mJnTneiM" class="bt"><!--pnid:aAZmekEgHL1z3xuJPo8SKr-->档案员</div><div data-page-node-id="j62LPkr5Cl8AL3aPqueBRj" class="bd"><!--pnid:jBeXiS2j7T6tRiAOZtrKE0-->翻开四张档案卡</div></div>
+      <div data-page-node-id="w0NHvbjmrCDZI49kMaz49z" class="bg-item" data-b="time"><div data-page-node-id="VLEweFgXutfg1YWjGpjWGr" class="disc"><!--pnid:LFXJsrcRkc5P8Gmqm3PCAQ-->时</div><div data-page-node-id="avvZdyyrYkVlGh45i9h0b5" class="bt"><!--pnid:2uWnba27oeL5yfMpiPvz7e-->时间旅行者</div><div data-page-node-id="7IhG8LgSkwbLVYehjyIgM2" class="bd"><!--pnid:E2KdJBbDSd3zHeLG3jogO6-->读完 11 个政策节点</div></div>
+      <div data-page-node-id="yYLEISKGnybRVjtK7oViC2" class="bg-item" data-b="light"><div data-page-node-id="IrrMamNerKHXGjFFJkJZfb" class="disc"><!--pnid:UPg1Sg8Np6EgLFaywBJixy-->暖</div><div data-page-node-id="czsPiJWzDEdZanxmwdJoRZ" class="bt"><!--pnid:FdnqX3PpjI5IolAs34DOqB-->点灯人</div><div data-page-node-id="wWfV8KnF1cGbbAkgvJaHjg" class="bd"><!--pnid:fS9tzrO6Bg3h4PioW9KxFa-->点亮全部灯火</div></div>
+      <div data-page-node-id="nqaY8Qhkw71A9V3jIoOkmF" class="bg-item" data-b="listener"><div data-page-node-id="VEQAx3eGhBr9xNAtJEfvLY" class="disc"><!--pnid:rgOgCDQFsyBjWgY7cFM1tm-->听</div><div data-page-node-id="nhLRYGGu9CpvUyp85cfgRx" class="bt"><!--pnid:56wTFYawYvBZPWbpapu0k4-->倾听者</div><div data-page-node-id="odvYIvoXxlnGbhXy4N8uZn" class="bd"><!--pnid:pe4WAwG36K4hEb5nZDbxgn-->听完 12 通电话</div></div>
+      <div data-page-node-id="JfYijzrf1n8mkUINtHjm31" class="bg-item" data-b="reader"><div data-page-node-id="Fd4Cv1xIiNi7Bp5dd1Fsoz" class="disc"><!--pnid:SethXadSFtnPVnHtBOZ8oM-->辨</div><div data-page-node-id="6hFJAqWxbBUazrJX1qHdwp" class="bt"><!--pnid:Arw53fEqB1IFjM99b8r72w-->通关 · 辨读者</div><div data-page-node-id="we4Sn4hVgHNhuRl5QkQls3" class="bd"><!--pnid:ol8fOstspkWpOLRlF35TX2-->完成最终闯关</div></div>
+    </div>
+    <p data-page-node-id="7sHXoL4LkGMzOaFAXiEOwi" class="final-line"><!--pnid:ZN5z9VXY4t7GQS7fzS2Voz-->"每一个数字背后，都是一个具体的孩子。<br data-page-node-id="cdTPzTjgJ8G4GdbIjHNgkt"><!--pnid:394gn1Giv5yAmf6p3EJB7d-->而让数字变得可靠，是我们能给出的第一份认真。"</p>
+
+    <h3 style="margin-top:52px">一把尺子，看完这些数字</h3>
+    <p class="lead" style="margin-bottom:0">把前面出现过的数字放进同一个刻度（0—1.4 亿）。量级和关系不用再靠脑补——<b style="color:#ece0d3">但只能并排看，不能相减</b>。</p>
+    <div class="yard">
+      <div class="ygrp"><i></i>尺子一 · 人口普查口径，2020 年（组内可互比）</div>
+      <div class="yrow t"><span class="yl">受人口流动影响的儿童（流动 + 留守）</span><b class="yv">1.38 亿</b><span class="yt"><i style="width:98.6%"></i></span></div>
+      <div class="yrow b"><span class="yl">流动儿童</span><b class="yv">7109 万</b><span class="yt"><i style="width:50.8%"></i></span></div>
+      <div class="yrow"><span class="yl">留守儿童合计（农村 + 城镇）</span><b class="yv">6693 万</b><span class="yt"><i style="width:47.8%"></i></span></div>
+      <div class="yrow"><span class="yl">农村留守儿童</span><b class="yv">4177 万</b><span class="yt"><i style="width:29.8%"></i></span></div>
+      <div class="yrow"><span class="yl">城镇留守儿童</span><b class="yv">2516 万</b><span class="yt"><i style="width:18%"></i></span></div>
+      <div class="ygrp"><i></i>同一把尺子的十年前，2010 年</div>
+      <div class="yrow"><span class="yl">农村留守儿童</span><b class="yv">3970 万</b><span class="yt"><i style="width:28.4%"></i></span></div>
+      <div class="yrow b"><span class="yl">流动儿童</span><b class="yv">3581 万</b><span class="yt"><i style="width:25.6%"></i></span></div>
+      <div class="ygrp"><i></i>尺子二 · 民政登记口径，2016—2019（问的是"谁需要被纳入监护"）</div>
+      <div class="yrow m"><span class="yl">农村留守儿童 · 2016 首次摸排</span><b class="yv">902 万</b><span class="yt"><i style="width:6.4%"></i></span></div>
+      <div class="yrow m"><span class="yl">农村留守儿童 · 2018 年底</span><b class="yv">697 万</b><span class="yt"><i style="width:5%"></i></span></div>
+      <div class="yrow m"><span class="yl">农村留守儿童 · 2019 年底（常写作约 644 万）</span><b class="yv">643.6 万</b><span class="yt"><i style="width:4.6%"></i></span></div>
+      <div class="ygrp"><i></i>第三把尺 · 旧定义，2010 年六普推算</div>
+      <div class="yrow d"><span class="yl">农村留守儿童（父母一方外出、0—17 岁）</span><b class="yv">6102.55 万</b><span class="yt"><i style="width:43.6%"></i></span></div>
+      <div class="yaxis"><span>0</span><span>7000 万</span><span>1.4 亿</span></div>
+      <p class="ycap">两条色带的位置就是答案：民政口径的 902 万，只有普查口径 4177 万的四分之一。<b>不是孩子少了四分之三，是两把尺子问的不是同一件事</b>——一个问"有多少孩子需要纳入监护"，一个问"孩子的成长有多少被人口流动改变"。同一把尺子内才可比：农村留守儿童 3970 → 4177 万几乎没变，民政口径 902 → 643.6 万降了一截。</p>
+    </div>
+    <details class="fold"><summary>完整表格：逐年数字、口径、来源（可直接引用）</summary><div class="foldbody">
+    <div class="dtable">
+      <table>
+        <thead><tr><th>数字</th><th>是什么</th><th>口径与年份</th><th>来源</th></tr></thead>
+        <tbody>
+          <tr><td><b>902 万</b></td><td>农村留守儿童（首次全国摸排）</td><td>民政登记口径 · 2016</td><td>民政部 2016-11-09 通报</td></tr>
+          <tr><td><b>697 万</b></td><td>农村留守儿童</td><td>民政登记口径 · 2018 年底</td><td>民政部提案答复函</td></tr>
+          <tr><td><b>643.6 万</b><small>常写作约 644 万</small></td><td>农村留守儿童</td><td>民政登记口径 · "十三五"末 / 2019 年底（答复标注不一）</td><td>民政部答复函 · 国新办 2021-02-23</td></tr>
+          <tr><td><b>6102.55 万</b></td><td>农村留守儿童（旧定义，父母一方外出、0—17 岁）</td><td>2010 年第六次全国人口普查数据推算 · 2013 年 5 月发布</td><td>全国妇联《我国农村留守儿童、城乡流动儿童状况研究报告》</td></tr>
+          <tr><td><b>4177 万</b></td><td>农村留守儿童</td><td>人口普查口径 · 2020（2010 年为 3970 万）</td><td>国家统计局 / UNICEF / UNFPA，2023-04</td></tr>
+          <tr><td><b>2516 万</b></td><td>城镇留守儿童</td><td>人口普查口径 · 2020</td><td>同上</td></tr>
+          <tr><td><b>6693 万</b></td><td>留守儿童合计</td><td>人口普查口径 · 2020</td><td>同上</td></tr>
+          <tr><td><b>7109 万</b></td><td>流动儿童</td><td>人口普查口径 · 2020（2010 年为 3581 万）</td><td>同上</td></tr>
+          <tr><td><b>1.38 亿</b></td><td>受人口流动影响的儿童（流动 + 留守）</td><td>人口普查口径 · 2020，占儿童人口 46.4%</td><td>同上</td></tr>
+          <tr><td><b>89.3%</b></td><td>由（外）祖父母监护的占比（约 805 万人）</td><td>民政摸排 · 2016</td><td>民政部摸排通报</td></tr>
+          <tr><td><b>4.2 万 / 58.3 万</b></td><td>儿童督导员 / 儿童主任</td><td>2024 年底</td><td>2024 年民政事业发展统计公报</td></tr>
+          <tr><td><b>120.4 亿元</b></td><td>儿童福利资金支出（含事实无人抚养儿童保障 64.0 亿元）</td><td>2024 年</td><td>同上</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin:10px 0 0;font-size:11.5px;color:#a08b7c">带"约"字的是四舍五入写法，引用时请保留原始表述；2000 字以内的引用不必带来源，正式引用请按下方格式注明口径与年份。</p>
+    </div></details>
+
+    <h3 style="margin-top:44px">想继续查，或者想做点什么</h3>
+    <div class="acts">
+      <div class="act">
+        <h4>核对原始数据</h4>
+        <p>国家统计局年度统计公报与《中国统计年鉴》（<a href="https://www.stats.gov.cn/sj/" target="_blank" rel="noopener noreferrer">stats.gov.cn</a>）、民政部《民政事业发展统计公报》（<a href="https://www.mca.gov.cn/" target="_blank" rel="noopener noreferrer">mca.gov.cn</a>）、联合国儿童基金会驻华办事处报告库（<a href="https://www.unicef.cn/" target="_blank" rel="noopener noreferrer">unicef.cn</a>）。</p>
+      </div>
+      <div class="act">
+        <h4>找到身边的服务</h4>
+        <p>村（居）儿童主任、乡镇（街道）儿童督导员是留守儿童关爱服务的第一联系人；涉及未成年人保护的紧急情况，各地多由 12345 政务服务热线转接，具体号码以当地公布为准；青少年心理与成长咨询可拨共青团 12355 青少年服务台。</p>
+      </div>
+      <div class="act">
+        <h4>在课上或稿子里用它</h4>
+        <p>"两副眼镜"这一关可直接当课堂练习：给出同一个数字，让学生判断它用的是哪把尺子。引用本页内容时，请按下方格式注明口径与年份；图片、音频转载需另行取得权利方授权。</p>
+      </div>
+    </div>
+    <div class="cite">
+      <b>建议引用格式：</b>「等一盏灯：中国留守儿童十年数据闯关（2016—2026）」，交互数据新闻，2026 年 12 月，数据来源：民政部、国家统计局、联合国儿童基金会驻华办事处。<br>
+      <b>引用具体数字时请带上尺子：</b>例如"2020 年农村留守儿童 4177 万人（人口普查口径）"、"2020 年底农村留守儿童 643.6 万人（民政登记口径）"。单独一个数字很容易被误读成时间序列。
+    </div>
+
+    <h3 data-page-node-id="E0aB6cnfkJK6Q9OfyK8acn" style="margin-top:52px"><!--pnid:FuhW8XnZq7TXc7Lf6gFahU-->每一条，都可以回到原文</h3>
+    <p data-page-node-id="iWhKNmueaAU3Z2Qqy769m9" class="lead" style="margin-bottom:0"><!--pnid:CcywhR6BmuRqLLg55I1Zb9-->本页所有数字均来自官方公开发布的文件、公报与报告。20 条出处与链接收在下面——需要核对时点开，每一条都能回到原文或原始 PDF。</p>
+    <details class="fold fold-raw"><summary>20 条原始出处 · 文件与链接</summary><div class="foldbody"><div data-page-node-id="xf9rzhkTbLNqB5IIr0OR79" class="src-list" id="srclist">
+      <div data-page-node-id="cjaU5TXWkpZBtbKOkkxSdW" class="src-item"><span data-page-node-id="GthdwAk5th8nTcIkVpkWZP" class="n"><!--pnid:0nCqjj63xHGPThSMSPnfuu-->01</span><a data-page-node-id="q9uxyyd7OXncHaCzH3ooJK" href="https://www.gov.cn/gongbao/content/2016/content_5045947.htm" rel="noopener noreferrer" target="_blank"><!--pnid:Tc7EI0iqWxfdIZGnHM756p-->国务院关于加强农村留守儿童关爱保护工作的意见（国发〔2016〕13号）</a><span data-page-node-id="DSCyn2lvDrDP2bL4Z85dIh" class="d"><!--pnid:UOCNkg1lg0a44F6XSAgicL-->中国政府网 · 2016-02</span></div>
+      <div data-page-node-id="wgr5jQEJTLUnL6QtRB0Fta" class="src-item"><span data-page-node-id="4vHQYCu5mjoHtAVZe9YqC9" class="n"><!--pnid:NR66ayRG9edDQJovcT5APu-->02</span><a data-page-node-id="ro9OjRy91FgVjFFgXElN9P" href="https://www.mca.gov.cn/zt/history/leftoverChildren/20161100887430.html" rel="noopener noreferrer" target="_blank"><!--pnid:Iqo2K1MLdVuEFpYfMV7KNA-->关于农村留守儿童摸底排查工作基本情况的通报（902 万及结构数据）</a><span data-page-node-id="KoqjrPSD0fCmcQFAVWb6lR" class="d"><!--pnid:7wB5qhhrVOguk62ob0PL7D-->民政部 · 2016-11-09</span></div>
+      <div data-page-node-id="lzs2Y2lyoLPGOQsNczxl08" class="src-item"><span data-page-node-id="BCSFBmlPaiwwl4zklPPf1J" class="n"><!--pnid:g2S4b7UbIfcxslv3G8jvwM-->03</span><a data-page-node-id="qPDkTM5rEDQxS2yPkpCX3y" href="https://app.www.gov.cn/govdata/gov/201611/10/392980/article.html" rel="noopener noreferrer" target="_blank"><!--pnid:iOZbuSQjWXKK5vfGoV4cGy-->全国摸底排查 农村留守儿童 902 万</a><span data-page-node-id="koWMR2LFSF62wmAhCaAbuS" class="d"><!--pnid:74Eabcf9vm8s9p9yTocUMs-->中国政府网 · 人民日报 2016-11-10</span></div>
+      <div data-page-node-id="QZuy5veDIOhFKEABbOsKS6" class="src-item"><span data-page-node-id="ZIrxwviITqCmEFmIL07SDP" class="n"><!--pnid:ittnJtStBlyNeS3ET7FUu1-->04</span><a data-page-node-id="OmV6k5XZDAqNFb6cIXJ1yZ" href="https://www.mca.gov.cn/zt/history/leftoverChildren/20161100887464.html" rel="noopener noreferrer" target="_blank"><!--pnid:PZg5PZY4bNbuuHZNrufIbR-->农村留守儿童完成摸底排查 九成以上在中西部省份</a><span data-page-node-id="41u6Wmo4Gq1YDfkJ69SoKV" class="d"><!--pnid:8TPsuPUJ2xrSgCtu8vq0bB-->民政部转载经济日报 · 2016-11-09</span></div>
+      <div data-page-node-id="KpOxJlqMQZqbYcVKO8q90c" class="src-item"><span data-page-node-id="OzsUxGsjesSWPBfrCzxbKD" class="n"><!--pnid:WPKJvkbxkUiXeXN0f65SF0-->05</span><a data-page-node-id="8RYAsw0x3AtKmXwX8Fgc1Q" href="https://www.mca.gov.cn/zt/history/leftoverChildren/20161100887465.html" rel="noopener noreferrer" target="_blank"><!--pnid:OTTTHbPRF6hDmW4c1nylSF-->全国农村留守儿童为何“锐减”五千多万（口径差异释疑）</a><span data-page-node-id="04J9s6EBR7JXFtWkPmvmju" class="d"><!--pnid:K6SIgu6hyUkxJfxAeCAvLm-->民政部转载中青在线 · 2016-11</span></div>
+      <div data-page-node-id="7JA4ayYLcuDeZ2u7kG68yF" class="src-item"><span data-page-node-id="aUk3wiNaN3d5reiWoBQYmv" class="n"><!--pnid:d1WKDa1iTT7T9d4pJG6M9H-->06</span><a data-page-node-id="hwjl4EORtElthTVdRcJs7W" href="https://www.mca.gov.cn/gdnps/mobile/content.jsp?id=115873" rel="noopener noreferrer" target="_blank"><!--pnid:vJwKDwQgKMFjFqeD42gz1x-->关于健全留守儿童关爱保护体系的提案答复的函（2018 年底 697 万、专项行动成果）</a><span data-page-node-id="JDjd5HK8klbDMKug8q63h2" class="d"><!--pnid:cMTrbGQEUAbxH3lbs7me1R-->民政部</span></div>
+      <div data-page-node-id="w329uaoOmPIV5nyHSVXX4u" class="src-item"><span data-page-node-id="WRnNqHg5KQUUXTzA5yi7ov" class="n"><!--pnid:BaVUQUfJgsCZcwYFFR5k7h-->07</span><a data-page-node-id="oOl7WdBWa9WVjyoEogsj3Z" href="https://www.mca.gov.cn/gdnps/pc/content.jsp?id=115921" rel="noopener noreferrer" target="_blank"><!--pnid:pRdNr9f0qfekvESOdYUN3Y-->关于加强农村留守儿童关爱保护的提案的答复（“十三五”末 643.6 万、政策沿革）</a><span data-page-node-id="Le1HuD2lDFvZlrN9fHgveM" class="d"><!--pnid:i0XiB6wWha6BsxVDASYKXP-->民政部</span></div>
+      <div data-page-node-id="7ZCERmirAnjuBahgS8mHzh" class="src-item"><span data-page-node-id="Rp1qEfaASGjqiyYEkn4Ri6" class="n"><!--pnid:GxzGENTxzcXUsC0e4qsLeX-->08</span><a data-page-node-id="MEgRzKHY4rbAJUjJho520b" href="https://www.mca.gov.cn/gdnps/pc/content.jsp?id=115752" rel="noopener noreferrer" target="_blank"><!--pnid:Km4JP1mywjiMSRQWdpztSN-->关于支持景宁县打造民族地区“三留守”关爱标杆县建议的答复（2019 年底 643.6 万）</a><span data-page-node-id="KBovXrPjwSJ7yvPZU48dDR" class="d"><!--pnid:F5FcKdFNTsZcQTakc8fIXt-->民政部</span></div>
+      <div data-page-node-id="rYniQEIQRpEPajXre7FofM" class="src-item"><span data-page-node-id="lPy9Dh5DCCTAmeaJqsM4yP" class="n"><!--pnid:uBl5xFHGuqafe9HrClDKlt-->09</span><a data-page-node-id="FM7zGqZZBExDBDFdDlPuIc" href="https://www.stats.gov.cn/zs/tjwh/tjkw/tjzl/202304/P020230419425666818737.pdf" rel="noopener noreferrer" target="_blank"><!--pnid:1tJGoPv7RtPom632Gp3dWt-->《2020 年中国儿童人口状况：事实与数据》报告全文 PDF</a><span data-page-node-id="eG6lH9zNEXYJj2vH9DsYCp" class="d"><!--pnid:oQ7sNvgg8vE1YpyNdy7rji-->国家统计局 · 2023-04</span></div>
+      <div data-page-node-id="WVg4WqFLsIV6Amm1VzEbs1" class="src-item"><span data-page-node-id="7mkDN9K4vw1gMHCrQrnlWu" class="n"><!--pnid:Emdk3tTGfng07mlPfQJnWD-->10</span><a data-page-node-id="SUncCoYmWW38vaCN7EFZGz" href="https://www.unicef.org/china/media/24496/file/2020%E5%B9%B4%E4%B8%AD%E5%9B%BD%E5%84%BF%E7%AB%A5%E4%BA%BA%E5%8F%A3%E7%8A%B6%E5%86%B5%E4%BA%8B%E5%AE%9E%E4%B8%8E%E6%95%B0%E6%8D%AE.pdf" rel="noopener noreferrer" target="_blank"><!--pnid:gNJXToDvpj4EjYZTHDex5X-->《2020 年中国儿童人口状况：事实与数据》报告 PDF</a><span data-page-node-id="3HWOTcDKah4LZVyQsblNAm" class="d"><!--pnid:a6O5X92QtjC62VbZiuDSpM-->联合国儿童基金会驻华办事处</span></div>
+      <div data-page-node-id="hMFqNWhQMxYTRqR3YVi4ef" class="src-item"><span data-page-node-id="7sMVAB9yAcylEs3tEvf9pP" class="n"><!--pnid:AquAd8OvtvEfOvD4b1MlE6-->11</span><a data-page-node-id="88RJtNMAKFT5i0FBAWYNiM" href="https://www.mca.gov.cn/gdnps/pc/content.jsp?id=1662004999979996863" rel="noopener noreferrer" target="_blank"><!--pnid:s0DkN9tfzCPkrSGaBPDMQa-->关于印发《农村留守儿童和困境儿童关爱服务质量提升三年行动方案》的通知（民发〔2023〕62号）</a><span data-page-node-id="FYm13jWIpncajx15iISiSg" class="d"><!--pnid:PmgrNczjzHeHnn851pjH9z-->民政部 · 2023-11-15</span></div>
+      <div data-page-node-id="YmL1H7rHZbtndKFQO4ecl9" class="src-item"><span data-page-node-id="GFqcMYeEqVsoqXUhdihHCk" class="n"><!--pnid:HNXxKLDw05KAQuXmEPd8Wk-->12</span><a data-page-node-id="FYuHa04MAQlhjVaIAXzMBC" href="https://www.mca.gov.cn/n152/n166/c1662004999979996907/content.html" rel="noopener noreferrer" target="_blank"><!--pnid:XExdfqriLq3GZzxxce67z6-->民政部联合 14 部门印发三年行动方案</a><span data-page-node-id="fGjnI8h8X1miEyc07znOD4" class="d"><!--pnid:z9Ro1dri0YPizRncDQ39O0-->民政部 · 2023-12</span></div>
+      <div data-page-node-id="5PiwcOakC0ENVC4s8PtUP9" class="src-item"><span data-page-node-id="4vwIPK5oYgLHvrP1DirFHz" class="n"><!--pnid:YNElvmHLMiQQ53cnogNHTv-->13</span><a data-page-node-id="asYNQ8r69qTbZ5uXMOJsLS" href="https://www.gov.cn/zhengce/zhengceku/202409/content_6972120.htm" rel="noopener noreferrer" target="_blank"><!--pnid:jpWrH6FLqBppbxSxNIWhl9-->关于印发《加强流动儿童关爱保护行动方案》的通知（民发〔2024〕35号）</a><span data-page-node-id="ItPuI8jIliHJNRBsabHglO" class="d"><!--pnid:ZPdDD1Vfltr5AOYvQzSbxh-->中国政府网 · 政策文件库</span></div>
+      <div data-page-node-id="jkxLRBLrQ2wkrQBL5HeAVG" class="src-item"><span data-page-node-id="CXF6rZnEj7VbnyyiYor10e" class="n"><!--pnid:LnkD06WFXZHp9C6AfROmgE-->14</span><a data-page-node-id="J4Vu9LgZcsO73OZhjLF4GF" href="https://www.gov.cn/lianbo/bumen/202409/content_6972118.htm" rel="noopener noreferrer" target="_blank"><!--pnid:E4EvUDLFYJxBB88fZ9AImT-->国家层面首个面向流动儿童群体的专门性关爱保护政策文件出台</a><span data-page-node-id="IDGX6gRNB0H1dINXHfTpVw" class="d"><!--pnid:ZU8D5sJNjNrK6CPjHTmLeA-->中国政府网 · 新华社 2024-09-03</span></div>
+      <div data-page-node-id="rzgL9RUz2z8DmxBsFPHBIo" class="src-item"><span data-page-node-id="SkK1s5i2cxwuiGFCVcIpUO" class="n"><!--pnid:MZU4FVwa6ZqSDJeEsJgJee-->15</span><a data-page-node-id="23erVlV5InXLTnRPAIcTqT" href="https://www.gov.cn/yaowen/liebiao/202501/content_6996286.htm" rel="noopener noreferrer" target="_blank"><!--pnid:80oWCIHF9gyhi4lA0caVSu-->做好事 办实事 解难事——2024 年各项民政工作取得新进展新成效</a><span data-page-node-id="6iDisX6i2ddHtxm0U2ANyy" class="d"><!--pnid:h9scWn23KsviG1hvUwanJV-->中国政府网 · 2025-01</span></div>
+      <div data-page-node-id="XOXEDmBwTFvAyjR0dtmErA" class="src-item"><span data-page-node-id="BX23zNPpQ6oUMNjNpGYWiw" class="n"><!--pnid:6nD2vGuvFJEGZ9KFMH9CCd-->16</span><a data-page-node-id="iQjehq6oQB0pAELyydFkWC" href="https://www.mca.gov.cn/n152/n166/c1662004999980002934/content.html" rel="noopener noreferrer" target="_blank"><!--pnid:zQW1xqWXcpozzlrGOxtvgD-->2024 年儿童福利和权益保障工作综述</a><span data-page-node-id="AiqS2a2ph1hZfyf7kEcC7H" class="d"><!--pnid:UVYqaPbIovAFx5QJhJ88Sp-->民政部</span></div>
+      <div data-page-node-id="HvnhWl5g0AzFMdNqpm02m7" class="src-item"><span data-page-node-id="JacBRESH5oMGezKKDoT71f" class="n"><!--pnid:v1W30fBI78xTmh9ZtY8WKo-->17</span><a data-page-node-id="TKVIW3m1DjsW7vXf1GorVS" href="https://news.china.com.cn/2025-07/31/content_118004453.shtml" rel="noopener noreferrer" target="_blank"><!--pnid:TtnbSFenyOB4jJVCUTNviY-->民政部：2024 年共支出儿童福利资金 120.4 亿元（2024 年民政事业发展统计公报）</a><span data-page-node-id="7E0CrScW70IxZGg9Fpz6Lm" class="d"><!--pnid:fd68gqbgg17Lesy5jwc4i1-->中国网 · 中新网 2025-07-30</span></div>
+      <div data-page-node-id="IgfVXL1rntPSnM6zgDu9p2" class="src-item"><span data-page-node-id="c5wm2N7BMVElDqpoLgI6nB" class="n"><!--pnid:yHDP6NcBYgHLhnpC04lLfX-->18</span><a data-page-node-id="R0HrOFdXNszFN5KQwVtzIt" href="https://www.mca.gov.cn/consult/queryContent.jsp?MZ=2681389495" rel="noopener noreferrer" target="_blank"><!--pnid:HBfnG53NWnYJWvXjGEoo8Y-->咨询截至 2024 年，我国农村留守儿童人数（答复：指标未纳入现行民政事业统计调查制度）</a><span data-page-node-id="q1wA78eINCqz1d8QvHnRtL" class="d"><!--pnid:uO4xK1qLOURL9xPZhPUy7k-->民政部 · 2025-01-09</span></div>
+      <div data-page-node-id="5VPM2bTPzBZkA0Ie9FOYSO" class="src-item"><span data-page-node-id="em8WJruC2FZP2b211Doqdl" class="n"><!--pnid:XShaUomV8SzE6WwtEoWspz-->19</span><a data-page-node-id="IDshqUCg4cD8AM6oM3GL3t" href="https://www.xinhuanet.com/2022-07/20/c_1128849039.htm" rel="noopener noreferrer" target="_blank"><!--pnid:E4dMd1xLzPEH3e18CZ5cpI-->新华全媒+丨心中流淌的歌——山区留守儿童的千首童诗（图片来源）</a><span data-page-node-id="X369EAEwApACGt5m0eZvHB" class="d"><!--pnid:M9AUdmMcrqNyhP0FMSjGQg-->新华网 · 2022-07-20</span></div>
+      <div data-page-node-id="F27R0MQABlKQ1tEiJTjWq6" class="src-item"><span data-page-node-id="8PbJaQWFscdeGRaMa0iaGT" class="n"><!--pnid:IzEWrXz435EwDdPITAaooe-->20</span><a data-page-node-id="KkDpQVbErlzrFQkkYK1I9J" href="https://www.xinhuanet.com/video/20241101/00c385db84eb4ff6b2f42d2ced31c0bf/c.html" rel="noopener noreferrer" target="_blank"><!--pnid:uzKkKCX8vpFkKwuESIobPM-->阳光驿站：点亮童年 伴爱生长（图集，图片来源）</a><span data-page-node-id="Xrb4sa8CgcuiXFGmQcXqEl" class="d"><!--pnid:3pq4nJ2QV0USAEdlwOnivj-->新华网 · 2024-11-01</span></div>
+    </div></div></details>
+    <div data-page-node-id="92KnIiVVo80K8y1ED9j6dE" class="fine">
+      <details class="fold"><summary>编辑说明 · 图片版权 · 数据口径 · 修订记录</summary><div class="foldbody"><b data-page-node-id="J7CYaPSLmQJD2KlBeo4EVS"><!--pnid:FDert0l0gQdREig2VlGWdc-->图片版权与署名：</b><!--pnid:2OfyEqO5XhzCvzkCK6hKbC-->纪实图片来自新华社 / 新华网公开报道——《心中流淌的歌——山区留守儿童的千首童诗》（新华社记者万象 摄，2022 年 7 月 20 日）、《阳光驿站：点亮童年 伴爱生长》图集（新华网李科燊 摄，2024 年 11 月 1 日）、图集《月亮山瑶寨"微小学"的守梦人》（新华社记者杨文斌 摄，2024 年 9 月 10 日）；图表页为国家统计局、联合国儿童基金会、联合国人口基金《2020 年中国儿童人口状况：事实与数据》报告原页（图表 13、图表 16）。图片仅用于本数据新闻的说明与引用，署名与来源均予保留；如用于正式公开发布或商业用途，请另行取得权利方授权。<br data-page-node-id="Z92K1GolP8jJASDzz05T2J">
+      <b data-page-node-id="hWkcoG6uhZbBohgXL9nnZj"><!--pnid:b6W4xEDfVo9iN9bK7n5mNi-->数据口径说明：</b><!--pnid:WX3X3LQypfBsxMdRIgGnqd-->本页同时呈现"民政登记口径"与"人口普查口径"，两者不可直接比较或相减；所有数字均保留官方原始表述与发布时点，未作插值、外推或估算。小人点阵与灯火均为等比例示意，不代表真实个体或机构数量。若官方后续发布新数据，应以最新发布为准。<br data-page-node-id="SjkbBdQZcBiImImQbN87W4">
+      <b data-page-node-id="D5X6bBbOsXh1Vaeg5Ye2IH"><!--pnid:u2MoXCRfxj397V3BPgZDg9-->特别篇与音频说明：</b><!--pnid:uZWWkvJjDh6BY8OMrpiRgD-->「365 天 · 12 次通话」环节（日历、6 段通话录音、逐句对话字幕）为叙事化示意素材，用于帮助感知"联系稀疏"这一处境，<b data-page-node-id="FQf62Vovb4egXHwSA3nokO"><!--pnid:tUIbziDBtTHwZrzvpNxGSx-->不是官方统计，也不代表真实儿童的通话记录</b><!--pnid:lN8Is2OcoQQ2v4yBsPrG0h-->；其中涉及的"通话稀疏、话题集中在温饱与成绩"等描述，来自第三方调研的定性结论，各组样本、年份与问卷口径并不一致，本页未引用具体百分比，也不得与本页官方口径数据合并或比较。背景音乐为本页原创生成的器乐（钢琴与大提琴版《暖光》、八音盒与吉他的《暖光·夜色》），不使用第三方版权曲目，可随页面一并公开发布。<br data-page-node-id="rnSIAgVqsGsxsuwloLvQ4j">
+      <b data-page-node-id="4W7ZSwde042setbeY5qI4e"><!--pnid:ynUysAI1MTGe7S63JEHOih-->整理时间：</b><!--pnid:A9hCV3T6T8HI2WpX2KN3r6-->2026 年 12 月 · 数据新闻作品（交互 H5）· 版本 v2.1<br>
+      <b>关于这份作品：</b>本页是一份独立制作的数据新闻作品，不是任何政府机构或国际组织的官方发布。所有数字均转引官方公开文件，逐条列于上方来源清单，未作插值、外推或估算；"365 天 / 12 次通话"等叙事化环节已在正文中单独标注，不与官方口径混用。如用于课程作业、媒体转载或正式发表，请按上方格式注明口径、年份与原始来源。<br>
+      <b>核验方法：</b>先确定口径（民政登记 / 人口普查）→ 再核对发布年份与发布机构 → 最后与原始文件或统计公报对照。同一数字在不同文本中被标注为不同年份时，以最早发布的原始文件为准，正文中已就 643.6 万的时点差异作出说明。<br>
+      <b>修订记录：</b>v2.1（2026-12-23）——背景音乐改为打开即试播：加载后自动尝试播放，若被浏览器自动播放策略拦下，则在页面上的第一次点触或滑动时自动接上，不必再点按钮；顶部按钮只作为静音开关，手动关掉后不会自行恢复。v2.0（2026-12-23）——加了一层"手作感"的图形小元素：每章标题下一条手绘波浪线、四章角落的线稿小图案（信封／麦穗／纸飞机／窗花）、夜色章节里漂浮的萤火虫、两枚极淡的窗花水印、两张卡片上的纸胶带；全部为内联 SVG 与 CSS，不增加图片请求，也不改动任何数据与文字。v1.9（2026-12-23）——暖色谱重构：六章各有自己的纸色与主色（蜜黄／黏土／橄榄／砖红／松绿／梅子），章节之间加一道暖光接缝，八枚徽章八种颜色，尺子图按口径分组配色，封面照片提高可见度；背景音乐换为本页原创器乐《暖光》（钢琴·大提琴）与《暖光·夜色》（八音盒·吉他），右上角 ⇄ 可一键切换。v1.8（2026-12-23）——六关各加一句"第 1 眼"结论句（抗疲劳，先给答案再给论证）；20 条原始出处默认折叠；第三关导语与结算页图注各删一句，去掉重复的口径解释。v1.7（2026-12-23）——政策时间轴按三个阶段分组、年份放大、行距收紧；在"万家灯火"与"12 通电话"之间加入整幅照片过渡屏（新华社图集，已署名）；补修三处遗留的冷色值。v1.6（2026-12-23）——把 12 行文字表改为"同一刻度（0—1.4 亿）"的等比条形图，原始表格折叠保留；删减三处重复的口径解释。v1.5（2026-12-23）——修复宽屏下八枚徽章被挤成一列（约 1250px 空白卡片）的栅格问题。v1.4（2026-12-23）——全站色板由冷蓝改为暖褐（夜色 #40291f、纸色 #fff7ec），章节题图与封面底纹提亮至可辨识，宽屏单独校准题图裁切；修复"第六关底图选择器指向不存在的 #lights"的失效样式。v1.3（2026-12-23）——为第一、三、四关与结算页各配一条真实照片题图（新华社图集，逐条署名）；点亮灯火加入现场合成音效与静音开关。v1.2（2026-12-23）——压缩正文密度：把两处长注释、素材声明与编辑说明折叠为可展开条目；v1.1（2026-12-23）——补正 6102.55 万的年份与发布机构；统一 643.6 万（约 644 万）表述；将第三方调研的百分比改为定性描述；新增"十年里最大的变化"结构变化板块、数据速览表与引用格式；关卡导航加入文字标签。v1.0（2026-12）首发。
+    </div></details></div>
+  </div>
+</section>
+
+<footer data-page-node-id="bVoXfjWj2fASPS0E42BdRs"><!--pnid:eKSfLKGW8y5UiHW92CVjA1-->数据新闻 · 中国留守儿童十年（2016—2026）｜所有数据与图片均标注官方来源</footer>
+
+<script data-page-node-id="RgmLVrFOBU0TsUnHuHklAz" data-pnid-children="0mstRAS8kMRTMMG2wbq7No">
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+/* ---------- 游戏系统 ---------- */
+var xp=0,got={},BADGE_NAME={curious:"好奇徽章",empathy:"共情徽章",lens:"口径侦探",archive:"档案员",time:"时间旅行者",light:"点灯人",listener:"倾听者",reader:"通关 · 辨读者"};
+
+/* ---------- 全局背景音乐（原创配乐《暖光》） ---------- */
+$("#bgmSwap").addEventListener("click",function(){
+  var playing=bgmOn, alt=bgmEl.dataset.alt;
+  bgmEl.dataset.alt=bgmEl.getAttribute("src"); bgmEl.setAttribute("src",alt);
+  bgmEl.load(); bgmOn=false; bgmLevel=0; bgmEl.volume=0;
+  if(playing){bgmEl.play().then(function(){bgmOn=true;bgmUI(true);bgmFade(BGM_VOL,700)}).catch(function(){})}
+  toast(bgmEl.getAttribute("src").indexOf("YO2L")>-1?"换成八音盒版《暖光·夜色》":"换成钢琴版《暖光》");
+});
+var bgmEl=$("#aubgm"),bgmOn=false,bgmT=null,bgmLevel=0,BGM_VOL=.3,BGM_DUCK=.045,playing=false;
+function bgmFade(to,ms){
+  clearInterval(bgmT);
+  var from=bgmLevel,steps=Math.max(6,Math.round(ms/45)),step=(to-from)/steps,n=0;
+  bgmT=setInterval(function(){n++;bgmLevel=from+step*n;if(bgmLevel<0)bgmLevel=0;try{bgmEl.volume=Math.min(1,Math.max(0,bgmLevel))}catch(e){}if(n>=steps){clearInterval(bgmT);bgmLevel=to}},45);
+}
+function duckBgm(on){if(!bgmOn)return;bgmFade(on?BGM_DUCK:BGM_VOL,on?420:700)}
+/* 打开即响：先直接试一次，被浏览器拦下就等页面上的第一次点触（点、滑、滚都算）自动接上 */
+var bgmUserOff=false,bgmTried=false;
+function startBgm(slow){
+  if(bgmOn||bgmUserOff) return;
+  bgmTried=true;
+  bgmLevel=0;try{bgmEl.volume=0}catch(e){}
+  var p;
+  try{p=bgmEl.play()}catch(e){return}
+  if(!p||!p.then){bgmOn=true;bgmUI(true);return}
+  p.then(function(){
+    bgmOn=true;bgmUI(true);
+    bgmFade(playing?BGM_DUCK:BGM_VOL,slow?1600:900);
+  }).catch(function(){});
+}
+function bgmUI(on){
+  var b=$("#snd");if(!b)return;
+  b.classList.toggle("on",on);
+  $("#sndTxt").textContent=on?"暖光 · 开":"暖光 · 关";
+}
+function bgmKick(){ if(!bgmOn&&!bgmUserOff) startBgm(true) }
+["pointerdown","touchstart","touchend","mousedown","click","keydown"].forEach(function(ev){
+  window.addEventListener(ev,bgmKick,{passive:true});
+});
+document.addEventListener("WeixinJSBridgeReady",function(){bgmKick()},false);
+if(window.WeixinJSBridge&&window.WeixinJSBridge.invoke){
+  try{WeixinJSBridge.invoke("getNetworkType",{},function(){bgmKick()})}catch(e){}
+}
+setTimeout(bgmKick,500);      /* 桌面端/免自动播放限制的环境，打开就出声 */
+setTimeout(bgmKick,1600);
+
+$("#snd").addEventListener("click",function(e){
+  e.stopPropagation();
+  if(!bgmOn){
+    bgmUserOff=false;startBgm(false);
+    if(!bgmTried)toast("背景音乐没能启动");
+  }else{
+    bgmUserOff=true;bgmOn=false;bgmUI(false);
+    bgmFade(0,600);setTimeout(function(){if(!bgmOn)bgmEl.pause()},650);
+  }
+});
+var LEVELS=[[0,"Lv.1 见习观察员"],[60,"Lv.2 数据学徒"],[140,"Lv.3 口径观察员"],[240,"Lv.4 政策通"],[360,"Lv.5 数据辨读者"]];
+var toastT;
+function toast(msg){
+  var t=$("#toast");t.textContent="";
+  var b=document.createElement("b");b.textContent="✦ "+msg;
+  t.appendChild(b);t.classList.add("on");
+  clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},2600);
+}
+function addXP(n,why){
+  xp+=n;
+  var lv=LEVELS[0][1];for(var i=0;i<LEVELS.length;i++){if(xp>=LEVELS[i][0])lv=LEVELS[i][1]}
+  $("#xp-text").textContent="EXP "+xp;$("#lv-text").textContent=lv;
+  $("#xpfill").style.width=Math.min(100,xp/360*100)+"%";
+  if(why)toast("+"+n+" EXP · "+why);
+}
+function badge(k){
+  if(got[k])return;got[k]=1;
+  var el=$('.bg-item[data-b="'+k+'"]');if(el)el.classList.add("got");
+  $("#bcount").textContent=Object.keys(got).length;
+  addXP(15,"解锁徽章「"+BADGE_NAME[k]+"」");
+}
+function done(id){
+  var b=$('#dots button[data-go="'+id+'"]');if(b&&!b.classList.contains("done")){b.classList.add("done")}
+}
+
+/* ---------- 导航 / 进度 ---------- */
+$("#menu-btn").addEventListener("click",function(){$("#dots").classList.toggle("on")});
+$$("#dots button").forEach(function(b){b.addEventListener("click",function(){var el=document.getElementById(b.dataset.go);if(el){el.scrollIntoView({behavior:"smooth",block:"start"});$("#dots").classList.remove("on")}})});
+var secs=$$("section");
+function onScroll(){
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  $("#scrollbar").style.width=(h>0?(window.scrollY/h*100):0)+"%";
+  var cur=secs[0];
+  secs.forEach(function(s){if(s.getBoundingClientRect().top<=window.innerHeight*.4)cur=s});
+  $$("#dots button").forEach(function(b){b.classList.toggle("on",b.dataset.go===cur.id)});
+}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* ---------- 入场动画 ---------- */
+var seen=new WeakSet();
+function animate(el){
+  if(seen.has(el))return;seen.add(el);
+  $$("[data-count]",el).forEach(function(n){
+    var t=parseFloat(n.dataset.count),dec=(n.dataset.count.indexOf(".")>=0?1:0),st=performance.now(),dur=1200;
+    (function step(now){var p=Math.min(1,(now-st)/dur),e=1-Math.pow(1-p,3);n.textContent=(t*e).toFixed(dec);if(p<1)requestAnimationFrame(step)})(st);
+  });
+}
+var classAuto=false;
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){
+  en.target.classList.add("in");animate(en.target);
+  if(!classAuto&&document.getElementById("s1").contains(en.target)){classAuto=true;setTimeout(function(){setClass(38,true)},420)}
+}})},{threshold:.1});
+$$(".reveal").forEach(function(el){io.observe(el)});
+
+/* ---------- 关卡 0：猜数字 ---------- */
+var guessed=false;
+$$("#gopts button").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(guessed)return;guessed=true;
+    var right=b.dataset.right==="1";
+    $$("#gopts button").forEach(function(x){if(x.dataset.right==="1")x.classList.add("right");else if(x===b)x.classList.add("wrong")});
+    $("#gresult").classList.add("on");
+    addXP(20,right?"一猜就中，直觉不错":"猜错了，正好带着疑问往下走");
+    badge("curious");done("start");
+  });
+});
+$("#go-btn").addEventListener("click",function(){document.getElementById("s1").scrollIntoView({behavior:"smooth",block:"start"})});
+
+/* ---------- 关卡 1：点亮教室 ---------- */
+var people=$("#people"),pnum=0,classLit=false;
+for(var i=0;i<100;i++){var d=document.createElement("div");d.className="person";people.appendChild(d)}
+var PTEXT=[
+ {n:38,t:"农村孩子（2020）",f:"100 个农村孩子里，约 38 个是留守儿童。",q:"“每 10 个农村孩子里，将近 4 个，父母不在身边。”",p:"2020 年，农村留守儿童 4177 万人，占全部农村儿童的 37.9%。这不是抽样估的，是基于第七次全国人口普查微观数据，由国家统计局与联合国儿童基金会、联合国人口基金共同发布的报告测算的。"},
+ {n:46,t:"中国儿童（2020）",f:"100 个中国儿童里，约 46 个直接受人口流动影响。",q:"“每 2 个孩子里，就接近 1 个，被人口流动改变了童年。”",p:"2020 年，全国流动儿童 7109 万人、留守儿童 6693 万人，合计 1.38 亿人，占中国儿童总人口的 46.4%。其中农村留守儿童 4177 万、城镇留守儿童 2516 万。"}
+];
+var cidx=0;
+function setClass(n,animateNum){
+  $$(".person",people).forEach(function(p,k){p.classList.remove("lit");if(k<n){var t=setTimeout(function(){p.classList.add("lit")},k*18);}});
+  $("#punit").textContent="/ 100 · "+PTEXT[cidx].t;
+  $("#pfact").textContent=PTEXT[cidx].f;
+  $("#story-quote").textContent=PTEXT[cidx].q;
+  $("#story-p").textContent=PTEXT[cidx].p;
+  if(animateNum){
+    var st=performance.now(),dur=900,target=n;
+    (function step(now){var p=Math.min(1,(now-st)/dur);$("#pnum").textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)})(st);
+  }else{$("#pnum").textContent=n}
+}
+$$("#cseg button").forEach(function(b,k){b.addEventListener("click",function(){cidx=k;$$("#cseg button").forEach(function(x){x.classList.toggle("on",x===b)});setClass(parseInt(b.dataset.n,10),true)})});
+$("#light-class").addEventListener("click",function(){
+  setClass(parseInt($$("#cseg button")[cidx].dataset.n,10),true);
+  if(!classLit){classLit=true;addXP(20,"把抽象数字变成了 100 个小人");badge("empathy");done("s1")}
+});
+
+/* ---------- 关卡 2：两副眼镜 ---------- */
+var LENS=[
+ {head:"A · 民政登记口径 · 2020 年底全国农村留守儿童",num:"643.6",w:15.4,desc:"依据《国务院关于加强农村留守儿童关爱保护工作的意见》（国发〔2016〕13 号）：父母双方外出务工或一方外出、另一方无监护能力，无法与父母正常共同生活的不满 16 周岁农村户籍未成年人。用途是逐人建档、落实监护、控辍保学。"},
+ {head:"B · 人口普查口径 · 2020 年全国农村留守儿童",num:"4177",w:100,desc:"《2020 年中国儿童人口状况：事实与数据》：父母双方或一方跨乡镇街道外出流动半年及以上、留在原籍不能与父母双方共同生活的 0—17 岁儿童。同年全部留守儿童 6693 万人（农村 4177 万、城镇 2516 万）。"}
+];
+var lensSeen={};
+$$("#lensbtns button").forEach(function(b){
+  b.addEventListener("click",function(){
+    var k=parseInt(b.dataset.l,10);$$("#lensbtns button").forEach(function(x){x.classList.toggle("on",x===b)});
+    var d=LENS[k];$("#lens-head").textContent=d.head;$("#lens-num").textContent=d.num;
+    $("#lens-bar").style.width=d.w+"%";$("#lens-desc").textContent=d.desc;
+    lensSeen[k]=1;addXP(10,"切换了"+(k===0?"民政登记":"人口普查")+"口径");done("s2");
+    if(lensSeen[0]&&lensSeen[1])badge("lens");
+  });
+});
+$("#lens-bar").style.width="15.4%";
+
+/* ---------- 关卡 3：时间拨盘 ---------- */
+var MCA=[
+ {y:"2016",tag:"首次全国摸底排查",a:[902],lb:["农村留守儿童"],label:"2016 年 11 月 9 日，民政部在农村留守儿童关爱保护工作部际联席会议第二次全体会议上通报：全国共摸底排查出农村留守儿童 902 万人。这是全国首次摸底排查，超过 90% 分布在中西部省份。",src:"民政部《关于农村留守儿童摸底排查工作基本情况的通报》 / 中国政府网 2016-11-10"},
+ {y:"2018 年底",tag:"比 2016 年下降 22.7%",a:[697],lb:["农村留守儿童"],label:"民政部提案答复函：截至 2018 年底，全国农村留守儿童数量从 2016 年的 902 万名下降到 697 万名，下降了 22.7%。",src:"民政部《关于健全留守儿童关爱保护体系的提案答复的函》"},
+ {y:"“十三五”末",tag:"较初期下降 28.6%",a:[643.6],lb:["农村留守儿童"],label:"截至“十三五”末，全国共有农村留守儿童 643.6 万名，较“十三五”初期下降 28.6%；同期共有乡镇儿童督导员 5.6 万名、村（居）儿童主任 67.5 万名。",src:"国新办 2021-02-23 民政事业改革发展情况发布会 / 民政部提案答复函"}
+];
+var CENSUS=[
+ {y:"2000",tag:"五普 · 早期流动人口基本来自农村",a:[1982,2699,310],lb:["流动儿童","农村留守","城镇留守"],label:"2000 年：流动儿童 1982 万人、农村留守儿童 2699 万人、城镇留守儿童 310 万人。早期流动人口基本来自农村，留守问题主要表现为农村留守。",src:"《2020 年中国儿童人口状况：事实与数据》图表 13"},
+ {y:"2010",tag:"六普 · 留守儿童多于流动儿童",a:[3581,3970,1521],lb:["流动儿童","农村留守","城镇留守"],label:"2010 年：流动儿童 3581 万人、农村留守儿童 3970 万人、城镇留守儿童 1521 万人。留守儿童人数明显多于流动儿童。",src:"《2020 年中国儿童人口状况：事实与数据》图表 13"},
+ {y:"2020",tag:"七普 · 流动儿童已是 2010 年两倍",a:[7109,4177,2516],lb:["流动儿童","农村留守","城镇留守"],label:"2020 年：流动儿童 7109 万人、留守儿童 6693 万人（农村 4177 万、城镇 2516 万），两类合计 1.38 亿人，占儿童总人口 46.4%。流动儿童人数已是 2010 年的两倍，构成模式发生明显变化。",src:"国家统计局 / UNICEF / UNFPA 2023 年 4 月报告"}
+];
+var COLORS=["linear-gradient(180deg,#8fb9a4,#6f9f8e)","linear-gradient(180deg,#f0bd72,#d98b2b)","linear-gradient(180deg,#8ab6d6,#6f9f8e)"];
+var MCA_COLOR="linear-gradient(180deg,#ef8a63,#d2543a)";
+var dmode=0,didx=0,dbars=$("#dbars"),dialSeen=false;
+function dialInfo(d){
+  $("#di-t").textContent=d.y+(d.tag?" · "+d.tag:"");
+  $("#di-b").textContent=d.label;
+  $("#di-s").textContent="来源："+d.src;
+}
+function renderDial(){
+  var list=dmode===0?MCA:CENSUS,d=list[didx],max=dmode===0?1000:7500;
+  $("#dial-year").textContent=d.y;$("#dial-tag").textContent=d.tag;
+  var ticks=$("#ticks");ticks.textContent="";
+  list.forEach(function(x){var s=document.createElement("span");s.textContent=x.y;ticks.appendChild(s)});
+  dbars.textContent="";
+  var cols=[];
+  d.a.forEach(function(v,j){
+    var g=document.createElement("div");g.className="dbar";
+    var c=document.createElement("div");c.className="col";
+    c.style.background=dmode===0?MCA_COLOR:COLORS[j];c.style.height="0%";
+    c.setAttribute("role","button");c.setAttribute("tabindex","0");c.title=d.y+"："+v+" 万人";
+    var vs=document.createElement("span");vs.className="v";vs.textContent=v;c.appendChild(vs);
+    (function(){var fn=function(){dialInfo(d);addXP(2,"");};c.addEventListener("click",fn);c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" ")fn()})})();
+    var lb=document.createElement("div");lb.className="lb";lb.textContent=d.lb[j];
+    g.appendChild(c);g.appendChild(lb);dbars.appendChild(g);cols.push(c);
+    c.style.height=Math.round((dbars.clientHeight-56)*(v/max))+"px";
+  });
+  var lg=$("#dlegend");lg.textContent="";
+  var names=dmode===0?["农村留守儿童（国发〔2016〕13 号定义）"]:["流动儿童","农村留守儿童","城镇留守儿童"];
+  names.forEach(function(n,j){var s=document.createElement("span");var ic=document.createElement("i");ic.style.background=dmode===0?MCA_COLOR:COLORS[j];s.appendChild(ic);s.appendChild(document.createTextNode(n));lg.appendChild(s)});
+  dialInfo(d);
+  $("#dial-note").textContent=dmode===0?"注意：这是官方公开可查的三个时间点，不是连续年度统计。民政部 2025 年 1 月答复公众咨询时明确：“留守儿童指标未纳入现行民政事业统计调查制度”，不宜把这几个点连成年年可比的曲线，也不应自行推算“最新年度数字”。":"三次人口普查由《2020 年中国儿童人口状况：事实与数据》整理计算。2020 年流动儿童 7109 万人、留守儿童 6693 万人，合计 1.38 亿人，占中国儿童总人口 46.4%——接近每 2 名儿童中有 1 名直接受人口流动影响。";
+}
+$("#dial").addEventListener("input",function(){didx=parseInt(this.value,10);renderDial();if(!dialSeen){dialSeen=true;addXP(20,"拨动了十年");done("s3")}});
+window.addEventListener("resize",function(){renderDial()});
+$$("#dseg button").forEach(function(b){b.addEventListener("click",function(){dmode=parseInt(b.dataset.d,10);$$("#dseg button").forEach(function(x){x.classList.toggle("on",x===b)});didx=0;$("#dial").value="0";renderDial()})});
+renderDial();
+
+/* ---------- 关卡 4：翻牌档案 ---------- */
+var flipSeen={},flipCount=0;
+$$("#flips .flip").forEach(function(f){
+  f.addEventListener("click",function(){
+    var on=f.classList.toggle("on");
+    if(on&&!flipSeen[f.dataset.f]){flipSeen[f.dataset.f]=1;flipCount++;addXP(8,"翻开一张档案卡")}
+    if(flipCount>=4){badge("archive");done("s4")}
+  });
+});
+
+/* ---------- 关卡 5：政策地图 ---------- */
+var TL=[
+ {d:"2016.02",t:"国务院印发国发〔2016〕13 号《意见》",b:"《国务院关于加强农村留守儿童关爱保护工作的意见》首次对农村留守儿童问题作出顶层设计和制度安排，明确留守儿童定义，提出强化家庭监护主体责任，建立强制报告、应急处置、评估帮扶、监护干预四个环节构成的救助保护机制。",s:"中国政府网 · 2016-02-14"},
+ {d:"2016.03—11",t:"首次全国摸底排查：902 万人",b:"民政部、教育部、公安部联合部署，逐村逐户入户调查、逐人登记表与花名册，县级比对核实、逐级上报。11 月 9 日部际联席会议公布：全国农村留守儿童 902 万人，其中无人监护 36 万人，近 32 万人监护情况较差。",s:"民政部 · 摸底排查通报 / 中国政府网"},
+ {d:"2016.11—2017",t:"“合力监护、相伴成长”专项行动",b:"民政部会同中央综治办、最高法、最高检、教育部、公安部等 8 部门联合开展。截至 2017 年底：帮助 78 万名无人监护农村留守儿童得到有效监护，为 18 万名无户籍儿童登记落户，帮助 1.7 万名儿童返校复学，批评教育失职父母 9.1 万人，依法撤销失职父母监护权案例 17 个，基本杜绝无人监护现象。",s:"民政部 · 提案答复函 / 部际联席会议"},
+ {d:"2017—2018",t:"信息系统与基层队伍落地",b:"2017 年组织开发全国农村留守儿童和困境儿童信息管理系统，全面建立信息数据台账；2018 年明确乡镇（街道）儿童督导员 4.5 万余名、村（居）儿童主任 62 万余名并实行实名制管理；2018 年底农村留守儿童降至 697 万名，比 2016 年下降 22.7%。",s:"民政部 · 提案答复函"},
+ {d:"2019.05",t:"10 部门健全关爱服务体系",b:"民政部、教育部、公安部等 10 部门联合印发《关于进一步健全农村留守儿童和困境儿童关爱服务体系的意见》（民发〔2019〕34 号），明确未成年人救助保护机构、儿童督导员、儿童主任职责，从机构能力、工作队伍、社会参与、工作保障四方面提出要求。",s:"民政部 · 提案答复函"},
+ {d:"2020—2021",t:"新修订《未成年人保护法》与协调机制",b:"2020 年 10 月 17 日，新修订的《中华人民共和国未成年人保护法》颁布，2021 年 6 月 1 日施行；2021 年国务院成立未成年人保护工作领导小组。截至“十三五”末，全国农村留守儿童 643.6 万名，较“十三五”初期下降 28.6%。",s:"中国政府网 / 人民日报 / 民政部"},
+ {d:"2023.04",t:"七普数据首次系统描摹受流动影响儿童",b:"国家统计局、联合国儿童基金会、联合国人口基金共同发布《2020 年中国儿童人口状况：事实与数据》：2020 年流动儿童 7109 万人、留守儿童 6693 万人，合计 1.38 亿人，占儿童总人口 46.4%；农村留守儿童 4177 万人，占全部农村儿童 37.9%。",s:"国家统计局 · 报告 PDF / UNICEF 中国"},
+ {d:"2023.11",t:"关爱服务质量提升三年行动",b:"民政部联合中央网信办、最高法、最高检、教育部等 14 部门印发《农村留守儿童和困境儿童关爱服务质量提升三年行动方案》（民发〔2023〕62 号），部署精神素养提升、监护提质、精准帮扶、安全防护、固本强基 5 方面 18 项重点任务，提出到 2026 年监护体系更加健全、关爱服务更加精准高效。",s:"民政部 · 民发〔2023〕62 号 / 教育部转载"},
+ {d:"2024.08—09",t:"国家层面首个流动儿童专门政策",b:"民政部等 21 个部门联合印发《加强流动儿童关爱保护行动方案》（民发〔2024〕35 号），首次建立《流动儿童在居住地享有关爱服务基础清单》，从幼有所育、学有所教等 6 个方面梳理 19 项服务；首次部署流动儿童精准监测摸排，至少每半年更新一次信息。目标到 2026 年关爱保护整体水平明显提高，到 2035 年体系全面健全。",s:"中国政府网 · 2024-09-03 新华社 / 政策文件库"},
+ {d:"2024—2025",t:"投入与保障持续加码",b:"《2024 年民政事业发展统计公报》：全年支出儿童福利资金 120.4 亿元，其中事实无人抚养儿童基本生活保障 64.0 亿元；截至 2024 年底，全国共有儿童督导员 4.2 万人、儿童主任 58.3 万人，注册登记的儿童福利和救助保护服务机构 1076 个。2024 年还投入福彩公益金 1 亿元，在 34 个市县开展困境儿童关爱服务试点。",s:"民政部 · 2024 年民政事业发展统计公报 / 2024 年工作综述"},
+ {d:"2026",t:"三年行动进入巩固提升收官",b:"按《农村留守儿童和困境儿童关爱服务质量提升三年行动方案》阶段安排，2026 年 1 月至 2026 年 10 月底为巩固提升阶段；同期《加强流动儿童关爱保护行动方案》也以 2026 年作为阶段性目标年。政策重心正从“保生存、兜底线”向“促发展、提质量”延伸。",s:"民政部 · 民发〔2023〕62 号 / 民发〔2024〕35 号"}
+];
+var mapOpen={},mapCount=0,map=$("#map");
+var PHASE={0:"2016 · 先把底线划出来",3:"2017—2022 · 把体系搭起来",6:"2023—2026 · 把边界推出去"};
+TL.forEach(function(d,i){
+  if(PHASE[i]){var ph=document.createElement("div");ph.className="phase";ph.innerHTML='<em></em>'+PHASE[i]+'<i></i>';map.appendChild(ph);}
+  var w=document.createElement("div");w.className="node";
+  var b=document.createElement("button");b.className="nbtn";b.setAttribute("aria-expanded","false");
+  var bd=document.createElement("span");bd.className="ndate";bd.textContent=d.d;
+  var tt=document.createElement("span");tt.className="ntt";tt.textContent=d.t;
+  var pl=document.createElement("span");pl.className="nplus";pl.textContent="+";
+  b.appendChild(bd);b.appendChild(tt);b.appendChild(pl);
+  var body=document.createElement("div");body.className="nbody";
+  var p1=document.createElement("p");p1.style.margin="0";p1.textContent=d.b;
+  var p2=document.createElement("p");p2.style.margin="10px 0 0";
+  var sp=document.createElement("span");sp.className="src";sp.textContent=d.s;
+  p2.appendChild(sp);body.appendChild(p1);body.appendChild(p2);
+  b.addEventListener("click",function(){
+    var on=w.classList.toggle("open");b.setAttribute("aria-expanded",on);pl.textContent=on?"−":"+";
+    if(on&&!mapOpen[i]){mapOpen[i]=1;mapCount++;addXP(6,"读完一个政策节点");$("#maptext").textContent="已读 "+mapCount+" / "+TL.length;$("#mapprog").style.width=(mapCount/TL.length*100)+"%";
+      if(mapCount>=TL.length){badge("time");done("s5")}}
+  });
+  w.appendChild(b);w.appendChild(body);map.appendChild(w);
+});
+
+/* ---------- 点灯音效：Web Audio 现场合成（不依赖外部音频文件） ---------- */
+var AC=null,sfxOn=true;
+function acCtx(){
+  var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+  if(!AC){try{AC=new C()}catch(e){return null}}
+  if(AC.state==="suspended")AC.resume();
+  return AC;
+}
+var PENT=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51,1567.98,1760,2093,2349.32];
+function bell(f,gain,dur,delay){
+  if(!sfxOn)return;
+  var c=acCtx();if(!c)return;
+  var t=c.currentTime+(delay||0),d=dur||1.5;
+  var out=c.createGain();out.gain.value=gain||.12;out.connect(c.destination);
+  [[1,1],[2.01,.30],[3.02,.10],[4.18,.045]].forEach(function(h){
+    var o=c.createOscillator(),g=c.createGain();
+    o.type="sine";o.frequency.value=f*h[0];
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(h[1],t+.009);
+    g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.05);
+  });
+}
+function sfxLamp(i){
+  if(!sfxOn)return;
+  var f=PENT[i%PENT.length];
+  bell(f,.10,1.5);
+  bell(f*2,.03,.9,.02);          /* 灯丝亮起的一点微光泛音 */
+}
+function sfxDone(){
+  if(!sfxOn)return;
+  [1046.5,1318.51,1567.98].forEach(function(f,k){bell(f,.07,2.2,k*.09)});
+}
+var sfxBtn=$("#sfx");
+if(sfxBtn){
+  sfxBtn.addEventListener("click",function(){
+    sfxOn=!sfxOn;
+    sfxBtn.classList.toggle("on",sfxOn);sfxBtn.classList.toggle("off",!sfxOn);
+    sfxBtn.setAttribute("aria-pressed",sfxOn?"true":"false");
+    sfxBtn.textContent=(sfxOn?"🔊 音效":"🔇 静音");
+    if(sfxOn)bell(880,.09,1.2);
+  });
+}
+
+/* ---------- 关卡 6：灯火 + 相册 ---------- */
+var LAMPS=[
+ "4.2 万名儿童督导员","58.3 万名儿童主任","120.4 亿元儿童福利资金","1076 个服务机构",
+ "78 万名无人监护儿童获有效监护","18 万名无户籍儿童登记落户","1.7 万名儿童返校复学",
+ "2016 年首次摸排 902 万人","2020 年普查口径农村留守 4177 万人","1.38 亿儿童受人口流动影响",
+ "中西部占比超过 90%","三年行动到 2026 年收官"
+];
+var lampSeen={},lampCount=0,houses=$("#houses");
+LAMPS.forEach(function(t,i){
+  var h=document.createElement("div");h.className="house";
+  var r=document.createElement("div");r.className="roof";
+  var bd=document.createElement("div");bd.className="body";
+  var lb=document.createElement("div");lb.className="lab";lb.textContent="灯 "+(i+1);
+  h.appendChild(r);h.appendChild(bd);h.appendChild(lb);
+  h.addEventListener("click",function(){lightLamp(h,i,t)});
+  houses.appendChild(h);
+});
+function lightLamp(h,i,t){
+  if(lampSeen[i])return;lampSeen[i]=1;h.classList.add("lit");sfxLamp(i);
+  lampCount++;$("#lampfill").style.width=(lampCount/LAMPS.length*100)+"%";
+  $("#lamp-tip").textContent="第 "+lampCount+" 盏灯 · "+t;
+  addXP(4,"");
+  if(lampCount>=LAMPS.length){badge("light");done("s6");sfxDone();$("#lamp-tip").textContent="灯都亮了 · 制度落地的最后一公里，是有人真的走到家门口。"}
+}
+$("#lamp-all").addEventListener("click",function(){
+  $$("#houses .house").forEach(function(h,k){var t=setTimeout(function(){lightLamp(h,k,LAMPS[k])},k*110)});
+});
+$$("#film button").forEach(function(b){
+  b.addEventListener("click",function(){
+    var im=$("img",b);$("#lb-img").src=im.currentSrc||im.src;
+    $("#lb-cap").textContent=im.dataset.cap||im.alt;$("#lightbox").classList.add("on");
+    addXP(3,"看了一张官方图片");
+  });
+});
+$("#lightbox .close").addEventListener("click",function(){$("#lightbox").classList.remove("on");$("#lb-img").src=""});
+$("#lightbox").addEventListener("click",function(e){if(e.target===this){this.classList.remove("on");$("#lb-img").src=""}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("#lightbox").classList.remove("on")});
+
+/* ---------- 特别篇：365 天 · 12 次通话 ---------- */
+var COLS=26,TOTAL=365;
+var DUR=[8.5,9.5,5.7,9.9,5.4,8.4];
+var CALLS=[
+ {i:17,len:"4 分 12 秒",a:0},{i:38,len:"6 分 03 秒",a:1},{i:52,len:"3 分 41 秒",a:2},
+ {i:79,len:"8 分 22 秒",a:3},{i:96,len:"5 分 07 秒",a:4},{i:117,len:"2 分 56 秒",a:5},
+ {i:142,len:"7 分 18 秒",a:5},{i:168,len:"4 分 45 秒",a:4},{i:197,len:"6 分 30 秒",a:3},
+ {i:223,len:"9 分 02 秒",a:2},{i:251,len:"3 分 12 秒",a:1},{i:289,len:"5 分 44 秒",a:0}
+];
+var LINES=[
+ [["孩子","妈，我作业写完了。"],["母亲","嗯，吃了没？"],["孩子","吃了。"]],
+ [["孩子","妈，我这次考了八十。"],["母亲","八十？怎么又掉了。"]],
+ [["母亲","钱够不够花？"],["孩子","够。"],["母亲","不够跟我说。"]],
+ [["孩子","妈，你啥时候回来？"],["__silence","（沉默两秒）"],["母亲","再说吧。"]],
+ [["孩子","奶奶今天腰疼。"],["母亲","让她吃点药，我这边忙。"]],
+ [["母亲","别老玩手机，早点睡。"],["孩子","我没玩。"],["母亲","知道了，挂了啊。"]]
+];
+var HITS=CALLS.map(function(c){return c.i});
+var yearEl=$("#year"),recHead=$("#recHead"),recBody=$("#recBody");
+var voiceBox=$("#voice"),vbtn=$("#vbtn"),waveEl=$("#wave"),vtime=$("#vtime"),vsub=$("#vsub");
+var tCalls=$("#tCalls"),tMins=$("#tMins"),tAvg=$("#tAvg");
+var built=false,minsSum=0,callsSeen={},seenCount=0;
+for(var wk=0;wk<22;wk++){
+  var bar=document.createElement("i");
+  bar.style.animationDelay=(wk*.05).toFixed(2)+"s";
+  bar.style.animationDuration=(.55+((wk*7)%40)/100).toFixed(2)+"s";
+  waveEl.appendChild(bar);
+}
+function buildYear(){
+  if(built)return;built=true;
+  var frag=document.createDocumentFragment();
+  for(var i=0;i<TOTAL;i++){
+    var d=document.createElement("div");d.className="day"+(HITS.indexOf(i)>=0?" hit":"");d.dataset.i=i;
+    frag.appendChild(d);
+  }
+  yearEl.appendChild(frag);
+}
+var curAudio=null,subTimers=[];
+function stopAudio(skipDuck){
+  if(curAudio){curAudio.onended=null;curAudio.pause();curAudio.currentTime=0;curAudio=null}
+  playing=false;waveEl.classList.remove("play");voiceBox.classList.remove("playing");
+  subTimers.forEach(function(t){clearTimeout(t)});subTimers=[];
+  if(!skipDuck)duckBgm(false);
+}
+function showSubs(a){
+  vsub.textContent="";
+  var arr=LINES[a],total=DUR[a],groups=arr.length,t=0.3;
+  arr.forEach(function(pair,k){
+    var sp=document.createElement("span"),silent=(pair[0]==="__silence");
+    if(silent)sp.className="silent";
+    var em=document.createElement("em");em.textContent=silent?"通话中":pair[0];
+    sp.appendChild(em);sp.appendChild(document.createTextNode(pair[1]));vsub.appendChild(sp);
+    (function(node,at){subTimers.push(setTimeout(function(){node.classList.add("in")},at*1000))})(sp,t);
+    t+=Math.max(1.2,(total-0.5)/groups);
+  });
+}
+function playCall(a){
+  stopAudio(true);duckBgm(true);
+  var audio=$("#au"+a);audio.currentTime=0;curAudio=audio;
+  voiceBox.classList.add("on");vtime.textContent="0:00";showSubs(a);
+  audio.onplaying=function(){if(audio.duration)vtime.textContent="0:"+String(Math.round(audio.duration))};
+  audio.ontimeupdate=function(){var left=Math.max(0,(audio.duration||DUR[a])-audio.currentTime);vtime.textContent="0:"+String(Math.floor(left))};
+  audio.onended=function(){stopAudio()};
+  var pr=audio.play();
+  if(pr&&pr.then)pr.then(function(){playing=true;waveEl.classList.add("play");voiceBox.classList.add("playing")}).catch(function(){playing=false;waveEl.classList.remove("play");voiceBox.classList.remove("playing");toast("这段录音需要点一下播放键才能响")});
+}
+vbtn.addEventListener("click",function(){
+  if(!curAudio)return;
+  if(playing){curAudio.pause();playing=false;waveEl.classList.remove("play");voiceBox.classList.remove("playing")}
+  else{var pr=curAudio.play();playing=true;waveEl.classList.add("play");voiceBox.classList.add("playing");if(pr&&pr.catch)pr.catch(function(){})}
+});
+function mmssToMin(t){
+  var m=t.match(/(\d+)\s*分\s*(\d+)?/);if(!m)return 0;
+  return parseInt(m[1],10)+(m[2]?parseInt(m[2],10)/60:0);
+}
+function showDay(i){
+  var c=null;
+  for(var k=0;k<CALLS.length;k++){if(CALLS[k].i===i){c=CALLS[k];break}}
+  if(c){
+    recHead.textContent="第 "+(i+1)+" 天 · 通话 "+c.len;
+    recBody.style.display="none";
+    playCall(c.a);
+    if(!callsSeen[i]){
+      callsSeen[i]=1;seenCount++;minsSum+=mmssToMin(c.len);
+      tCalls.textContent="";tCalls.appendChild(document.createTextNode(String(seenCount)));var s1=document.createElement("small");s1.textContent="次";tCalls.appendChild(s1);
+      tMins.textContent="";tMins.appendChild(document.createTextNode(String(Math.round(minsSum))));var s2=document.createElement("small");s2.textContent="分钟";tMins.appendChild(s2);
+      tAvg.textContent="";tAvg.appendChild(document.createTextNode((minsSum/seenCount).toFixed(1)));var s3=document.createElement("small");s3.textContent="分";tAvg.appendChild(s3);
+      addXP(5,"听到第 "+seenCount+" 通电话");
+    }
+    if(seenCount>=CALLS.length){
+      recHead.textContent="12 次通话，"+Math.round(minsSum)+" 分钟。其余 353 天，一格都没亮。";
+      badge("listener");done("calls");
+    }
+  }else{
+    stopAudio();
+    voiceBox.classList.remove("on");vsub.textContent="";
+    recHead.textContent="第 "+(i+1)+" 天 · 无记录";
+    recBody.style.display="block";
+    recBody.textContent="这一天没有通话记录。日历上不亮的地方，不是没有发生什么，是没有被记下来。";
+  }
+}
+function hitFromPoint(cx,cy){
+  var rect=yearEl.getBoundingClientRect(),colW=rect.width/COLS,rows=Math.ceil(TOTAL/COLS),rowH=rect.height/rows;
+  var col=Math.min(COLS-1,Math.max(0,Math.floor((cx-rect.left)/colW)));
+  var row=Math.min(rows-1,Math.max(0,Math.floor((cy-rect.top)/rowH)));
+  var idx=row*COLS+col;
+  return (idx>=0&&idx<TOTAL)?(idx>=365?-1:idx):-1;
+}
+yearEl.addEventListener("click",function(e){
+  var i=-1,t=e.target.closest?e.target.closest(".day"):null;
+  if(t)i=parseInt(t.dataset.i,10);else i=hitFromPoint(e.clientX,e.clientY);
+  if(i<0)return;
+  showDay(i);
+  var el=yearEl.querySelector('.day[data-i="'+i+'"]');
+  if(el){el.classList.add("tapped");setTimeout(function(){el.classList.remove("tapped")},320)}
+});
+buildYear();
+var leaveIO=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting&&playing)stopAudio()})},{threshold:.05});
+leaveIO.observe($("#calls"));
+window.addEventListener("pagehide",function(){stopAudio()});
+$("#btnToJudge").addEventListener("click",function(){document.getElementById("s7").scrollIntoView({behavior:"smooth",block:"start"})});
+
+/* ---------- 关卡 7：真假判官 ---------- */
+var jDone={},jCount=0;
+$$("#judge .jcard").forEach(function(c){
+  $$("button",c).forEach(function(b){b.addEventListener("click",function(){
+    if(jDone[c.dataset.j])return;
+    $$("button",c).forEach(function(x){x.classList.toggle("pick",x===b)});
+    c.classList.add("done");jDone[c.dataset.j]=1;jCount++;
+    var ok=b.dataset.p==="0";
+    addXP(ok?12:6,ok?"判对了":"看完官方解释，也算过关");
+    if(jCount>=4){done("s7");toast("四句话都判完了 · 口径感已上线")}
+  })});
+});
+
+/* ---------- 关卡 8：终极闯关 ---------- */
+var QUIZ=[
+ {q:"2016 年民政部公布的 902 万农村留守儿童，采用的年龄界限是？",o:["不满 16 周岁","0—17 周岁","不满 18 周岁","0—14 周岁"],a:0,e:"国发〔2016〕13 号：父母双方外出务工或一方外出务工、另一方无监护能力，不满十六周岁的农村户籍未成年人。"},
+ {q:"2020 年按人口普查口径，农村留守儿童约为多少？",o:["644 万","902 万","4177 万","6693 万"],a:2,e:"4177 万人为农村留守儿童；6693 万是全部留守儿童（含城镇 2516 万）；643.6 万（约 644 万）是民政部按国发〔2016〕13 号口径发布的同期数字。"},
+ {q:"2016 年摸底排查中，由（外）祖父母监护的农村留守儿童占比约为？",o:["37.9%","62.0%","89.3%","46.4%"],a:2,e:"约 805 万人、占 89.3%；62.0% 是 6—13 周岁年龄段的占比，37.9% 与 46.4% 属于 2020 年普查口径。"},
+ {q:"关于“最新全国农村留守儿童数量”，下列哪种说法符合官方口径？",o:["民政部每年发布统计公报数字","可用 902 万与 4177 万相减推算","留守儿童指标未纳入现行民政事业统计调查制度，不宜自行推算","以 6102 万（2010 年普查推算）为准"],a:2,e:"民政部 2025 年 1 月 9 日答复明确：留守儿童指标未纳入现行民政事业统计调查制度。"},
+ {q:"2024 年，全国支出儿童福利资金多少？",o:["64.0 亿元","120.4 亿元","9.7 亿元","1 亿元"],a:1,e:"《2024 年民政事业发展统计公报》：全年支出儿童福利资金 120.4 亿元，其中事实无人抚养儿童基本生活保障 64.0 亿元。"}
+];
+var qi=0,score=0,combo=0,answered=false;
+function renderQ(){
+  var q=QUIZ[qi];answered=false;
+  $("#qq").textContent=(qi+1)+". "+q.q;
+  $("#opts").textContent="";$("#fb").textContent="";
+  $("#qindex").textContent="第 "+(qi+1)+" / "+QUIZ.length+" 题";
+  $("#combo").textContent="连击 "+combo;$("#qscore").textContent="得分 "+score;
+  $("#qnext").textContent=qi===QUIZ.length-1?"查看结算 →":"下一题 →";
+  q.o.forEach(function(o,i){
+    var b=document.createElement("button");b.textContent=o;
+    b.addEventListener("click",function(){
+      if(answered)return;answered=true;
+      var ok=(i===q.a);
+      if(ok){score+=10+Math.min(combo,4)*2;combo++}else{combo=0}
+      $$("#opts button").forEach(function(x,k){if(k===q.a)x.classList.add("right");else if(k===i)x.classList.add("wrong")});
+      var fb=$("#fb");fb.textContent="";
+      var em=document.createElement("b");em.style.color=ok?"#46705f":"#a33825";em.textContent=ok?"✓ 答对了。 ":"✕ 再看一下。 ";
+      fb.appendChild(em);fb.appendChild(document.createTextNode(q.e));
+      $("#combo").textContent="连击 "+combo;$("#qscore").textContent="得分 "+score;
+      addXP(ok?10:4,"");
+    });
+    $("#opts").appendChild(b);
+  });
+}
+function finishQ(){
+  $("#qplay").style.display="none";$("#qresult").classList.add("on");
+  var n=Math.round(score/(QUIZ.length*10)*5);
+  var g=n>=5?"S":n>=4?"A":n>=3?"B":n>=2?"C":"D";
+  var titles={S:"数据辨读者",A:"口径观察员",B:"认真的读者",C:"刚上路的学徒",D:"再看一遍就更懂了"};
+  $("#grade").textContent=g;$("#gtitle").textContent=titles[g];
+  $("#gdesc").textContent="五题答对约 "+Math.round(score/12)+" 题，累计得分 "+score+"。真正重要的不是评级，而是你现在知道：看到一个大数字，先问它用的是哪把尺子。";
+  badge("reader");done("s8");addXP(30,"完成最终闯关");
+}
+$("#qnext").addEventListener("click",function(){
+  if(qi===QUIZ.length-1){finishQ();return}
+  qi++;renderQ();
+});
+$("#qagain").addEventListener("click",function(){
+  qi=0;score=0;combo=0;$("#qresult").classList.remove("on");$("#qplay").style.display="block";renderQ();
+});
+renderQ();
+
+/* ---------- 初始状态 ---------- */
+$("#xp-text").textContent="EXP 0";
+})();
+</script>
+</body>
+</html>
+<!-- （注：内容由AI生成） -->
